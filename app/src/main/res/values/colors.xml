@@ -3,10 +3,59 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primary">#4F9D8A</color>
-    <color name="primary_light">#E3F2EE</color>
-    <color name="background">#FAFAF7</color>
-    <color name="text_dark">#222222</color>
-    <color name="text_grey">#777777</color>
-    <color name="warning">#E57373</color>
+    <!-- Core Brand Palette (Exact Match to UI Design) -->
+    <color name="primary">#66B3A4</color>
+    <color name="primary_dark">#4D9B8C</color>
+    <color name="primary_light">#E2F5F0</color>
+    <color name="primary_mint_glow">#C9ECE5</color>
+
+    <color name="coral_start">#FA8B72</color>
+    <color name="coral_end">#F36851</color>
+    <color name="coral_accent">#F5765E</color>
+    <color name="coral_soft">#FFEDE2</color>
+    <color name="coral_tint">#FCE8DC</color>
+
+    <!-- Pastel Mesh Backgrounds -->
+    <color name="background">#FAF9F6</color>
+    <color name="bg_peach_soft">#FDECE3</color>
+    <color name="bg_peach_glow">#FCE2D4</color>
+    <color name="bg_mint_soft">#DCF3ED</color>
+    <color name="bg_mint_mid">#DDF2EC</color>
+
+    <!-- Surfaces & Borders -->
+    <color name="card_glass">#F4FFFFFF</color>
+    <color name="card_glass_warm">#EBFFF8F5</color>
+    <color name="card_border">#E8FFFFFF</color>
+    <color name="card_subtle_border">#E5EFECEB</color>
+    <color name="product_card_bg">#FBF7F4</color>
+
+    <!-- Typography -->
+    <color name="text_dark">#1A2225</color>
+    <color name="text_grey">#647074</color>
+    <color name="text_muted">#8C979A</color>
+
+    <!-- Status & Metric Pills -->
+    <color name="warning">#F5765E</color>
+    <color name="alert_icon_bg">#FDECE4</color>
+    <color name="chip_health_bg">#EAF7F4</color>
+    <color name="chip_age_bg">#EDF7F5</color>
+    <color name="chip_hydration_bg">#E4EAFA</color>
+    <color name="chip_acne_bg">#FCE7DD</color>
+    <color name="chip_dryness_bg">#FBF2DB</color>
+
+    <!-- Routine Schedule & Todo Cards -->
+    <color name="schedule_card_bg">#D6F0EC</color>
+    <color name="day_selected_bg">#6CB7A9</color>
+    <color name="todo_completed_bg">#FFEBDD</color>
+    <color name="todo_unselected_bg">#F2F6F5</color>
+    <color name="sun_circle_bg">#FFF2E9</color>
+    <color name="sun_icon_tint">#F98C56</color>
+    <color name="moon_circle_bg">#E6F5F2</color>
+    <color name="moon_icon_tint">#4C9B8E</color>
+
+    <!-- Bottom Navigation -->
+    <color name="nav_bar_bg">#F8FFFFFF</color>
+    <color name="nav_icon_inactive">#7E898D</color>
+    <color name="nav_fab_start">#7DC4B5</color>
+    <color name="nav_fab_end">#5AA797</color>
 </resources>
