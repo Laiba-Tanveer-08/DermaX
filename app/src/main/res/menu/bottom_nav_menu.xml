@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:title="Home"
+        android:icon="@android:drawable/ic_menu_myplaces" />
+    <item android:id="@+id/scanFragment" android:title="Scan"
+        android:icon="@android:drawable/ic_menu_camera" />
+    <item android:id="@+id/routineFragment" android:title="Routine"
+        android:icon="@android:drawable/ic_menu_agenda" />
+    <item android:id="@+id/assistantFragment" android:title="Assistant"
+        android:icon="@android:drawable/ic_menu_help" />
+    <item android:id="@+id/progressFragment" android:title="Progress"
+        android:icon="@android:drawable/ic_menu_recent_history" />
+</menu>

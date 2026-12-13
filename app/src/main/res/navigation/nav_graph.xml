@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.dermax.ui.home.HomeFragment"
+        android:label="Home" />
+    <fragment
+        android:id="@+id/scanFragment"
+        android:name="com.example.dermax.ui.scan.ScanFragment"
+        android:label="Scan" />
+    <fragment
+        android:id="@+id/routineFragment"
+        android:name="com.example.dermax.ui.routine.RoutineFragment"
+        android:label="Routine" />
+    <fragment
+        android:id="@+id/assistantFragment"
+        android:name="com.example.dermax.ui.assistant.AssistantFragment"
+        android:label="Assistant" />
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.example.dermax.ui.progress.ProgressFragment"
+        android:label="Progress" />
+    <fragment
+        android:id="@+id/profileSetupFragment"
+        android:name="com.example.dermax.ui.onboarding.ProfileSetupFragment"
+        android:label="Profile" />
+    <fragment
+        android:id="@+id/scanResultFragment"
+        android:name="com.example.dermax.ui.scan.ScanResultFragment"
+        android:label="Scan Result" />
+    <fragment
+        android:id="@+id/productsFragment"
+        android:name="com.example.dermax.ui.products.ProductsFragment"
+        android:label="My Products" />
+    <fragment
+        android:id="@+id/productScanFragment"
+        android:name="com.example.dermax.ui.products.ProductScanFragment"
+        android:label="Scan Product" />
+    <fragment
+        android:id="@+id/ingredientsFragment"
+        android:name="com.example.dermax.ui.ingredients.IngredientsFragment"
+        android:label="Ingredients" />
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.dermax.ui.settings.SettingsFragment"
+        android:label="Settings" />
+</navigation>
