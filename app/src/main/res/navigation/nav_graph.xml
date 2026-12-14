@@ -1,50 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:startDestination="@id/homeFragment">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/welcomeFragment">
+
+    <!-- Used by "Log Out": goes to Welcome and clears the back stack -->
+    <action
+        android:id="@+id/action_logout"
+        app:destination="@id/welcomeFragment"
+        app:popUpTo="@id/nav_graph" />
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.example.dermax.ui.onboarding.WelcomeFragment"
+        android:label="Welcome"
+        tools:layout="@layout/fragment_welcome" />
+
+    <fragment
+        android:id="@+id/profileSetupFragment"
+        android:name="com.example.dermax.ui.onboarding.ProfileSetupFragment"
+        android:label="Profile Setup"
+        tools:layout="@layout/fragment_profile_setup" />
+
+    <fragment
+        android:id="@+id/budgetFragment"
+        android:name="com.example.dermax.ui.onboarding.BudgetFragment"
+        android:label="Budget"
+        tools:layout="@layout/fragment_budget" />
 
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.dermax.ui.home.HomeFragment"
-        android:label="Home" />
+        android:label="Home"
+        tools:layout="@layout/fragment_home" />
+
     <fragment
         android:id="@+id/scanFragment"
         android:name="com.example.dermax.ui.scan.ScanFragment"
-        android:label="Scan" />
-    <fragment
-        android:id="@+id/routineFragment"
-        android:name="com.example.dermax.ui.routine.RoutineFragment"
-        android:label="Routine" />
-    <fragment
-        android:id="@+id/assistantFragment"
-        android:name="com.example.dermax.ui.assistant.AssistantFragment"
-        android:label="Assistant" />
-    <fragment
-        android:id="@+id/progressFragment"
-        android:name="com.example.dermax.ui.progress.ProgressFragment"
-        android:label="Progress" />
-    <fragment
-        android:id="@+id/profileSetupFragment"
-        android:name="com.example.dermax.ui.onboarding.ProfileSetupFragment"
-        android:label="Profile" />
+        android:label="Face Scan"
+        tools:layout="@layout/fragment_scan">
+        <action
+            android:id="@+id/action_scan_to_result"
+            app:destination="@id/scanResultFragment" />
+    </fragment>
+
     <fragment
         android:id="@+id/scanResultFragment"
         android:name="com.example.dermax.ui.scan.ScanResultFragment"
-        android:label="Scan Result" />
+        android:label="Scan Result"
+        tools:layout="@layout/fragment_scan_result" />
+
     <fragment
         android:id="@+id/productsFragment"
         android:name="com.example.dermax.ui.products.ProductsFragment"
-        android:label="My Products" />
+        android:label="My Products"
+        tools:layout="@layout/fragment_products" />
+
     <fragment
         android:id="@+id/productScanFragment"
         android:name="com.example.dermax.ui.products.ProductScanFragment"
-        android:label="Scan Product" />
+        android:label="Scan Product"
+        tools:layout="@layout/fragment_product_scan" />
+
     <fragment
-        android:id="@+id/ingredientsFragment"
-        android:name="com.example.dermax.ui.ingredients.IngredientsFragment"
-        android:label="Ingredients" />
+        android:id="@+id/routineFragment"
+        android:name="com.example.dermax.ui.routine.RoutineFragment"
+        android:label="Routine"
+        tools:layout="@layout/fragment_routine" />
+
+    <fragment
+        android:id="@+id/weeklyPlanFragment"
+        android:name="com.example.dermax.ui.routine.WeeklyPlanFragment"
+        android:label="Weekly Plan"
+        tools:layout="@layout/fragment_weekly_plan" />
+
+    <fragment
+        android:id="@+id/assistantFragment"
+        android:name="com.example.dermax.ui.assistant.AssistantFragment"
+        android:label="Follow-ups"
+        tools:layout="@layout/fragment_assistant" />
+
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.example.dermax.ui.progress.ProgressFragment"
+        android:label="Progress"
+        tools:layout="@layout/fragment_progress" />
+
+    <fragment
+        android:id="@+id/rescanFragment"
+        android:name="com.example.dermax.ui.progress.RescanFragment"
+        android:label="Rescan"
+        tools:layout="@layout/fragment_rescan" />
+
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.example.dermax.ui.settings.SettingsFragment"
-        android:label="Settings" />
+        android:label="Profile"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/ingredientsFragment"
+        android:name="com.example.dermax.ui.ingredients.IngredientsFragment"
+        android:label="Ingredients"
+        tools:layout="@layout/fragment_ingredients" />
 </navigation>

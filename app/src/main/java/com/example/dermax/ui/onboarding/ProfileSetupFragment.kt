@@ -5,9 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.example.dermax.R
 import com.example.dermax.databinding.FragmentProfileSetupBinding
-import com.example.dermax.ui.common.PastelMeshView
-import com.example.dermax.ui.common.applyTopSystemBarInset
 
 class ProfileSetupFragment : Fragment() {
     private var _binding: FragmentProfileSetupBinding? = null
@@ -24,8 +24,15 @@ class ProfileSetupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.meshBg.preset = PastelMeshView.Preset.ROUTINE
-        binding.contentRoot.applyTopSystemBarInset()
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+        binding.btnSkip.setOnClickListener { findNavController().navigate(R.id.homeFragment) }
+
+        binding.btnNext.setOnClickListener {
+            val fields = listOf(binding.etName, binding.etEmail, binding.etAge, binding.etLocation)
+            val complete = fields.all { it.text.toString().isNotBlank() }
+            binding.tvError.visibility = if (complete) View.GONE else View.VISIBLE
+            if (complete) findNavController().navigate(R.id.budgetFragment)
+        }
     }
 
     override fun onDestroyView() {

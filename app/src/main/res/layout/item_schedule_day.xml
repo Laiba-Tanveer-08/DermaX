@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/day_root"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_weight="1"
-    android:background="?attr/selectableItemBackgroundBorderless"
+    android:gravity="center_horizontal"
+    android:paddingVertical="6dp"
+    android:background="@drawable/bg_dx_day"
     android:clickable="true"
     android:focusable="true"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:paddingVertical="4dp">
-
+    android:orientation="vertical">
     <TextView
         android:id="@+id/tv_day_name"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mon"
-        android:textColor="@color/text_grey"
-        android:textSize="11.5sp" />
-
+        style="@style/Text.DermaX.Label"
+        android:text="@string/dx_mon"
+        android:gravity="center" />
     <TextView
         android:id="@+id/tv_day_num"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginTop="4dp"
-        android:fontFamily="sans-serif-medium"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        style="@style/Text.DermaX.Body"
+        android:text="@string/dx_14_2"
         android:gravity="center"
-        android:text="02"
-        android:textColor="@color/text_dark"
-        android:textSize="13sp" />
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_dx_day_num"
+        android:textColor="@color/dx_day_num_text"
+        android:duplicateParentState="true" />
 </LinearLayout>

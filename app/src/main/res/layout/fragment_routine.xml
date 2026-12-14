@@ -1,302 +1,918 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <com.example.dermax.ui.common.PastelMeshView
-        android:id="@+id/mesh_bg"
+    android:layout_height="match_parent"
+    android:scrollbars="none"
+    android:fillViewport="true"
+    android:background="@drawable/bg_dx_screen">
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp"
+        android:orientation="vertical">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:scrollbars="none">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/content_root"
+        <!-- Top bar -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="102dp">
-
-            <!-- Top Bar -->
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
             <ImageButton
                 android:id="@+id/btn_back"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="14dp"
-                android:layout_marginTop="8dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
-                android:padding="10dp"
-                android:src="@drawable/ic_chevron_left"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                style="@style/Widget.DermaX.RoundIcon"
+                android:src="@drawable/ic_dx_arrow_back"
+                android:contentDescription="@string/dx_back" />
             <TextView
                 android:id="@+id/tv_title"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/routine_title"
-                android:textColor="@color/text_dark"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/btn_back"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@id/btn_back" />
-
+                android:layout_weight="1"
+                style="@style/Text.DermaX.Title"
+                android:text="@string/dx_your_ai_routine"
+                android:gravity="center" />
             <ImageButton
-                android:id="@+id/btn_calendar"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="14dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Schedule"
-                android:padding="10dp"
-                android:src="@drawable/ic_calendar"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:id="@+id/btn_action"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                style="@style/Widget.DermaX.RoundIcon"
+                android:src="@drawable/ic_dx_calendar_month"
+                android:contentDescription="@string/dx_weekly_plan_2" />
+        </LinearLayout>
 
-            <!-- Your Skincare Schedule Mint Card -->
+        <!-- Summary -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dx_card_mint"
+            android:padding="14dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
             <LinearLayout
-                android:id="@+id/card_schedule"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="18dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_schedule_card"
-                android:elevation="4dp"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_title">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="10dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/routine_schedule_label"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp" />
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="@string/dx_tailored_for_dark_spots_blackheads"
+                    android:textSize="13sp" />
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tv_month_year"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
-                        android:text="@string/routine_month_year"
-                        android:textColor="@color/text_dark"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <ImageButton
-                        android:id="@+id/btn_prev_week"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_circle_white"
-                        android:contentDescription="Previous Week"
-                        android:padding="7dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_chevron_left" />
-
-                    <ImageButton
-                        android:id="@+id/btn_next_week"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:background="@drawable/bg_circle_white"
-                        android:contentDescription="Next Week"
-                        android:padding="7dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/week_strip_container"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:gravity="center"
-                    android:orientation="horizontal" />
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_budget_45_mo_local_international_m" />
             </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Label"
+                android:text="@string/dx_ai_matched"
+                android:background="@drawable/bg_dx_pill_white"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/dx_teal_dark" />
+        </LinearLayout>
 
-            <!-- Morning & Night Steps Summary Row -->
-            <LinearLayout
-                android:id="@+id/row_step_summary"
+        <!-- AM / PM switch -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dx_pill_white"
+            android:padding="4dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/tab_morning"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="18dp"
-                android:layout_marginTop="14dp"
+                android:layout_weight="1"
+                style="@style/Text.DermaX.Subtitle"
+                android:text="@string/dx_morning_am"
+                android:gravity="center"
+                android:paddingVertical="9dp"
+                android:background="@drawable/bg_dx_tab"
+                android:textColor="@color/dx_tab_text"
+                android:textSize="13sp"
+                android:clickable="true"
+                android:focusable="true" />
+            <TextView
+                android:id="@+id/tab_night"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/Text.DermaX.Subtitle"
+                android:text="@string/dx_night_pm"
+                android:gravity="center"
+                android:paddingVertical="9dp"
+                android:background="@drawable/bg_dx_tab"
+                android:textColor="@color/dx_tab_text"
+                android:textSize="13sp"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/list_morning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/card_schedule">
-
-                <LinearLayout
-                    android:id="@+id/card_morning_steps"
+                android:gravity="center_vertical">
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="10dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_step_summary_card"
-                    android:elevation="4dp"
-                    android:gravity="center_vertical"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="@string/dx_morning_application_order" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Label"
+                    android:text="@string/dx_4_steps_daily" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_am_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="12dp">
-
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_1"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_mint" />
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:layout_marginStart="12dp"
                         android:orientation="vertical">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:lineSpacingExtra="1dp"
-                            android:text="@string/routine_morning_steps"
-                            android:textColor="#3A474A"
-                            android:textSize="13sp" />
-
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_simple_refreshing_gel_wash"
+                            android:textSize="13.5sp" />
                         <TextView
-                            android:id="@+id/tv_morning_count"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:fontFamily="sans-serif-medium"
-                            android:text="2/4"
-                            android:textColor="@color/text_dark"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_cleanser_every_morning" />
                     </LinearLayout>
-
                     <ImageView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_circle_peach_soft"
-                        android:importantForAccessibility="no"
-                        android:padding="9dp"
-                        android:src="@drawable/ic_sun" />
+                        android:id="@+id/arrow_am_1"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/card_night_steps"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/detail_am_1"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_step_summary_card"
-                    android:elevation="4dp"
-                    android:gravity="center_vertical"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_massage_a_pea_sized_amount_onto_da"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_am_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="12dp">
-
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_2"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_peach" />
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:layout_marginStart="12dp"
                         android:orientation="vertical">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:lineSpacingExtra="1dp"
-                            android:text="@string/routine_night_steps"
-                            android:textColor="#3A474A"
-                            android:textSize="13sp" />
-
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_vitamin_c_niacinamide_serum"
+                            android:textSize="13.5sp" />
                         <TextView
-                            android:id="@+id/tv_night_count"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:fontFamily="sans-serif-medium"
-                            android:text="0/3"
-                            android:textColor="@color/text_dark"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_brightening_every_morning" />
                     </LinearLayout>
-
                     <ImageView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_circle_mint_soft"
-                        android:importantForAccessibility="no"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_moon" />
+                        android:id="@+id/arrow_am_2"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_am_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_apply_2_3_drops_onto_dry_skin_focu"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_am_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_3"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_mint" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_light_ceramide_gel_cream"
+                            android:textSize="13.5sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_moisturizer_every_morning" />
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/arrow_am_3"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_am_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_apply_a_thin_even_layer_over_face"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_am_4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_4"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_peach" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_uv_aqua_rich_spf_50"
+                            android:textSize="13.5sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_sunscreen_daily_reapply_every_3h" />
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/arrow_am_4"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_am_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_use_two_finger_lengths_across_face"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/list_night"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="@string/dx_night_application_order" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Label"
+                    android:text="@string/dx_3_steps_evening" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_pm_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_1"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_mint" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_simple_refreshing_gel_wash"
+                            android:textSize="13.5sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_cleanser_every_night" />
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/arrow_pm_1"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_pm_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_wash_for_45_60_seconds_at_night_to"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_pm_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_2"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_peach" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_salicylic_acid_2_gentle_toner"
+                            android:textSize="13.5sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_exfoliant_2_3_nights_week_t_zone" />
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/arrow_pm_2"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_pm_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_dab_lightly_on_nose_and_forehead_o"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/step_pm_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_row"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        style="@style/Text.DermaX.Value"
+                        android:text="@string/dx_3"
+                        android:gravity="center"
+                        android:background="@drawable/bg_dx_circle_mint" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Subtitle"
+                            android:text="@string/dx_light_ceramide_gel_cream"
+                            android:textSize="13.5sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Caption"
+                            android:text="@string/dx_barrier_repair_every_night" />
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/arrow_pm_3"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_dx_expand_more"
+                        app:tint="@color/dx_text_soft"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/detail_pm_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="@string/dx_seals_in_moisture_overnight_so_you"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Text.DermaX.Title"
+            android:text="@string/dx_product_evaluation_picks"
+            android:layout_marginTop="20dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dx_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_dx_check_circle"
+                    app:tint="@color/dx_teal_dark"
+                    android:importantForAccessibility="no" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="@string/dx_keep_using_2"
+                    android:layout_marginStart="6dp"
+                    android:textColor="@color/dx_teal_dark" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dx_box_mint"
+                    android:padding="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ill_product_cleanser"
+                        android:importantForAccessibility="no" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_simple_gel_wash"
+                            android:textColor="@color/dx_text" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_gentle_ph" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dx_box_mint"
+                    android:padding="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ill_product_serum"
+                        android:importantForAccessibility="no" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_uv_aqua_spf_50"
+                            android:textColor="@color/dx_text" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_great_uv_shield" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-
-            <!-- Today's Todo Section Header -->
-            <TextView
-                android:id="@+id/tv_todo_header"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="16dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/routine_todays_todo"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/row_step_summary" />
-
-            <TextView
-                android:id="@+id/tv_todo_completed_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:text="2/3 Completed"
-                android:textColor="#4B5659"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="@id/tv_todo_header"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tv_todo_header" />
-
-            <!-- Todo Checklist Items Container -->
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dx_card_peach"
+            android:padding="14dp"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical">
             <LinearLayout
-                android:id="@+id/todo_list_container"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="18dp"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_todo_header" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
-</FrameLayout>
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_dx_swap_horiz"
+                    app:tint="@color/dx_coral"
+                    android:importantForAccessibility="no" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="@string/dx_reconsider_or_replace_1"
+                    android:layout_marginStart="6dp"
+                    android:textColor="@color/dx_coral" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Subtitle"
+                android:text="@string/dx_apricot_walnut_facial_scrub"
+                android:layout_marginTop="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Caption"
+                android:text="@string/dx_coarse_walnut_shells_and_added_fra" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Text.DermaX.Subtitle"
+            android:text="@string/dx_recommended_additions"
+            android:layout_marginTop="18dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_dx_card"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/ill_product_serum"
+                    android:background="@drawable/bg_dx_circle_white"
+                    android:padding="6dp"
+                    android:importantForAccessibility="no" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_local_pick"
+                            android:background="@drawable/bg_dx_pill_peach"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textColor="@color/dx_coral_dark" />
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Value"
+                            android:text="@string/dx_14" />
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Subtitle"
+                        android:text="@string/dx_glowboost_vitamin_c_niacinamide"
+                        android:layout_marginTop="4dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Caption"
+                        android:text="@string/dx_fades_post_blemish_dark_spots" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/btn_why_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/Text.DermaX.Value"
+                    android:text="@string/dx_why_recommended_for_you"
+                    android:textSize="12sp" />
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_dx_expand_more"
+                    app:tint="@color/dx_teal_dark"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tv_why_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Caption"
+                android:text="@string/dx_matches_your_45_budget_local_prefe"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_dx_card"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/ill_product_cream"
+                    android:background="@drawable/bg_dx_circle_white"
+                    android:padding="6dp"
+                    android:importantForAccessibility="no" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Label"
+                            android:text="@string/dx_international"
+                            android:background="@drawable/bg_dx_pill_mint"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textColor="@color/dx_teal_dark" />
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/Text.DermaX.Value"
+                            android:text="@string/dx_18" />
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Subtitle"
+                        android:text="@string/dx_calmbarrier_ceramide_gel_cream"
+                        android:layout_marginTop="4dp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Caption"
+                        android:text="@string/dx_oil_free_hydration_barrier_care" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/btn_why_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/Text.DermaX.Value"
+                    android:text="@string/dx_why_recommended_for_you"
+                    android:textSize="12sp" />
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_dx_expand_more"
+                    app:tint="@color/dx_teal_dark"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tv_why_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Caption"
+                android:text="@string/dx_non_comedogenic_formula_keeps_chee"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_weekly_plan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.DermaX.Button.Coral"
+            android:text="@string/dx_view_weekly_skincare_plan"
+            android:layout_marginTop="18dp"
+            app:icon="@drawable/ic_dx_calendar_today" />
+    </LinearLayout>
+</ScrollView>
