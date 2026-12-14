@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <!-- 4 Corner Brackets -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,42 V24 H42 M98,24 H116 V42 M24,98 V116 H42 M98,116 H116 V98"
+        android:strokeColor="#E6FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Minimalist Face Line Art -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M70,38 C52,38 45,52 46,72 C47,91 58,103 70,103 C82,103 93,91 94,72 C95,52 88,38 70,38 Z"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <!-- Hair curve & ears -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,58 C55,54 63,50 70,45 C77,50 85,54 92,58 M45,68 C41,68 41,78 46,79 M95,68 C99,68 99,78 94,79"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Closed eyes, nose, soft smile -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M56,69 Q60,73 64,69 M76,69 Q80,73 84,69 M70,71 V80 L67,82 M63,89 Q70,94 77,89"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

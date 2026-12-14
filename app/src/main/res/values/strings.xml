@@ -1,3 +1,43 @@
 <resources>
     <string name="app_name">DermaX</string>
+
+    <!-- Home Screen -->
+    <string name="home_welcome">Welcome</string>
+    <string name="home_greeting">Hello Laiba! \uD83D\uDC4B</string>
+    <string name="home_subtitle">Your skin journey\nstarts here \u2661</string>
+    <string name="home_hero_title">Discover\nwhat your skin\nneeds most</string>
+    <string name="home_start_analysis">Start Analysis</string>
+    <string name="home_quick_access">Your Quick Access</string>
+    <string name="home_see_all">See all \u2192</string>
+    <string name="quick_routine">Routine</string>
+    <string name="quick_products">Products</string>
+    <string name="quick_tips">Tips</string>
+    <string name="quick_profile">Profile</string>
+
+    <!-- Skin Analysis Screen -->
+    <string name="scan_title">Skin Analysis</string>
+    <string name="scan_ai_powered">AI Powered</string>
+    <string name="scan_analyzing">Analyzing your skin...</string>
+    <string name="scan_wait_subtitle">This will only take a few seconds \u2661</string>
+    <string name="scan_detecting">Detecting...</string>
+    <string name="scan_step_acne">Acne &amp; Blemishes</string>
+    <string name="scan_step_oiliness">Oiliness Level</string>
+    <string name="scan_step_hydration">Hydration Level</string>
+    <string name="scan_step_texture">Skin Texture</string>
+    <string name="scan_please_wait">Please Wait... \u2661</string>
+
+    <!-- Face Scanner / Result Screen -->
+    <string name="result_title">Face Scanner</string>
+    <string name="result_alert_title">Dark spot detected</string>
+    <string name="result_alert_desc">Sunspot helps reveal brighter, smoother skin.</string>
+    <string name="result_recommended">Recommended products</string>
+    <string name="result_build_routine">Build my routine</string>
+
+    <!-- Routine Screen -->
+    <string name="routine_title">Routine</string>
+    <string name="routine_schedule_label">Your Skincare Schedule</string>
+    <string name="routine_month_year">February 2026</string>
+    <string name="routine_morning_steps">Morning\nSteps</string>
+    <string name="routine_night_steps">Night\nSteps</string>
+    <string name="routine_todays_todo">Today\'s Todo</string>
 </resources>
