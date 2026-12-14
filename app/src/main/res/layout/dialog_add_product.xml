@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="20dp"
+    android:background="@color/dx_white"
+    android:orientation="vertical">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/Text.DermaX.Title"
+        android:text="@string/dx_add_product_manually" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Text.DermaX.Label"
+            android:text="@string/dx_product_name"
+            android:textColor="@color/dx_text"
+            android:layout_marginBottom="4dp" />
+        <EditText
+            android:id="@+id/et_product_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.DermaX.Input"
+            android:hint="@string/dx_e_g_cerave_moisturizing_lotion"
+            android:inputType="textCapWords" />
+    </LinearLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/Text.DermaX.Label"
+        android:text="@string/dx_category"
+        android:textColor="@color/dx_text"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp" />
+    <Spinner
+        android:id="@+id/spinner_category"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_dx_input"
+        android:entries="@array/dx_categories"
+        android:paddingStart="6dp"
+        android:popupBackground="@color/dx_white" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Text.DermaX.Label"
+            android:text="@string/dx_key_ingredient"
+            android:textColor="@color/dx_text"
+            android:layout_marginBottom="4dp" />
+        <EditText
+            android:id="@+id/et_ingredient"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.DermaX.Input"
+            android:hint="@string/dx_e_g_ceramides"
+            android:inputType="textCapWords" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Widget.DermaX.Button.Coral"
+        android:text="@string/dx_add_to_my_shelf"
+        android:layout_marginTop="16dp" />
+</LinearLayout>
