@@ -5,9 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.example.dermax.R
 import com.example.dermax.databinding.FragmentProgressBinding
-import com.example.dermax.ui.common.PastelMeshView
-import com.example.dermax.ui.common.applyTopSystemBarInset
 
 class ProgressFragment : Fragment() {
     private var _binding: FragmentProgressBinding? = null
@@ -24,8 +24,15 @@ class ProgressFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.meshBg.preset = PastelMeshView.Preset.SCAN
-        binding.contentRoot.applyTopSystemBarInset()
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+        binding.btnAction.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
+        binding.btnRescan.setOnClickListener { findNavController().navigate(R.id.rescanFragment) }
+
+        val filters = listOf(binding.filter30, binding.filter90, binding.filterAll)
+        filters.forEach { filter ->
+            filter.setOnClickListener { filters.forEach { it.isSelected = it == filter } }
+        }
+        binding.filter30.isSelected = true
     }
 
     override fun onDestroyView() {

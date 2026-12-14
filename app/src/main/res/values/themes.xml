@@ -5,7 +5,7 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/coral_accent</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">@color/dx_cream</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>

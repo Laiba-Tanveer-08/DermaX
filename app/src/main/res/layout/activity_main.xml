@@ -1,128 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:clipChildren="false"
-    android:clipToPadding="false">
-
+    android:background="@drawable/bg_dx_screen"
+    android:orientation="vertical">
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"
-        android:name="androidx.navigation.fragment.NavHostFragment"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_weight="1"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         app:defaultNavHost="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
 
-    <!-- Custom Floating Frosted Bottom Navigation Bar with Elevated Center Leaf FAB -->
-    <FrameLayout
-        android:id="@+id/bottom_nav_container"
-        android:layout_width="0dp"
+    <!-- Bottom navigation bar -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <LinearLayout
-            android:id="@+id/bottom_nav_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            android:background="@drawable/bg_nav_bar"
-            android:elevation="12dp"
-            android:gravity="center_vertical"
-            android:minHeight="64dp"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp">
-
-            <ImageButton
-                android:id="@+id/nav_home"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_weight="1"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="@string/app_name"
-                android:focusable="true"
-                android:padding="16dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_nav_home_filled" />
-
-            <ImageButton
-                android:id="@+id/nav_search"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_weight="1"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="Ingredients Search"
-                android:focusable="true"
-                android:padding="16dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_nav_search" />
-
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1.1" />
-
-            <ImageButton
-                android:id="@+id/nav_progress"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_weight="1"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="Progress"
-                android:focusable="true"
-                android:padding="16dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_nav_chart" />
-
-            <ImageButton
-                android:id="@+id/nav_profile"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_weight="1"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="Profile"
-                android:focusable="true"
-                android:padding="16dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_nav_profile" />
-        </LinearLayout>
-
-        <!-- Elevated Center Mint Leaf Button -->
+        android:background="@drawable/bg_dx_nav"
+        android:elevation="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
         <FrameLayout
-            android:id="@+id/nav_scan_fab"
-            android:layout_width="62dp"
-            android:layout_height="62dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_nav_fab_outer"
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
             android:clickable="true"
-            android:contentDescription="Skin Scan"
-            android:elevation="16dp"
             android:focusable="true"
-            android:padding="4dp">
-
+            android:contentDescription="@string/dx_home">
             <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_nav_fab_inner"
-                android:importantForAccessibility="no"
-                android:padding="12dp"
-                android:src="@drawable/ic_nav_leaf" />
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dx_home"
+                android:padding="9dp"
+                android:background="@drawable/bg_dx_nav_item"
+                android:duplicateParentState="true"
+                app:tint="@color/dx_nav_tint"
+                android:importantForAccessibility="no" />
         </FrameLayout>
-    </FrameLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <FrameLayout
+            android:id="@+id/nav_product_scan"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/dx_product_scan">
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dx_qr_code_scanner"
+                android:padding="9dp"
+                android:background="@drawable/bg_dx_nav_item"
+                android:duplicateParentState="true"
+                app:tint="@color/dx_nav_tint"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/nav_face_scan"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/dx_face_scan">
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dx_face_retouching_natural"
+                android:padding="11dp"
+                android:background="@drawable/bg_dx_circle_teal"
+                app:tint="@color/dx_white"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/nav_progress"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/dx_progress">
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dx_bar_chart"
+                android:padding="9dp"
+                android:background="@drawable/bg_dx_nav_item"
+                android:duplicateParentState="true"
+                app:tint="@color/dx_nav_tint"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/dx_profile">
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dx_person"
+                android:padding="9dp"
+                android:background="@drawable/bg_dx_nav_item"
+                android:duplicateParentState="true"
+                app:tint="@color/dx_nav_tint"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
