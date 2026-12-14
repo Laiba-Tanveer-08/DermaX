@@ -59,17 +59,19 @@
     <color name="nav_fab_start">#7DC4B5</color>
     <color name="nav_fab_end">#5AA797</color>
 
-    <!-- DermaX design system -->
-    <color name="dx_teal">#2DA692</color>
-    <color name="dx_teal_dark">#006B5D</color>
-    <color name="dx_mint">#C8F2E8</color>
-    <color name="dx_mint_light">#E9FAF5</color>
-    <color name="dx_peach">#FFD6C2</color>
-    <color name="dx_cream">#FFF2E8</color>
-    <color name="dx_coral">#BE3B22</color>
-    <color name="dx_coral_dark">#934935</color>
-    <color name="dx_text">#252B2A</color>
-    <color name="dx_text_soft">#4E5B57</color>
-    <color name="dx_border">#DCEFE9</color>
+    <color name="dx_text">#263B35</color>
+    <color name="dx_text_soft">#71817A</color>
+    <color name="dx_teal_dark">#176B60</color>
+    <color name="dx_coral">#F08080</color>
     <color name="dx_white">#FFFFFF</color>
+
+    <color name="dx_mint">#DDF3E8</color>
+    <color name="dx_border">#DCE7E1</color>
+
+    <!-- Additional DermaX UI colors -->
+    <color name="dx_mint_light">#E8F5EE</color>
+    <color name="dx_teal">#5A9F91</color>
+    <color name="dx_coral_dark">#D96B65</color>
+    <color name="dx_cream">#FFF8EC</color>
+    <color name="dx_peach">#FBE4D8</color>
 </resources>
