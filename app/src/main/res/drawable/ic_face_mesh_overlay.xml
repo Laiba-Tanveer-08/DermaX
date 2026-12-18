@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Subtle facial mesh horizontal & vertical lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M50,65 H150 M42,88 H158 M42,112 H158 M52,135 H148 M70,154 H130 M74,44 V156 M100,38 V162 M126,44 V156 M55,60 V140 M145,60 V140"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1" />
+    <!-- Facial contour guide -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M100,40 C68,40 54,66 56,102 C58,136 77,160 100,160 C123,160 142,136 144,102 C146,66 132,40 100,40 Z"
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="1.2" />
+    <!-- 4 Crisp Scanner Corner Brackets -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,54 V34 H54 M146,34 H166 V54 M34,146 V166 H54 M146,166 H166 V146"
+        android:strokeColor="#EEFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+</vector>
