@@ -171,6 +171,7 @@
                         android:text="@string/dx_skin_health"
                         android:gravity="center" />
                     <TextView
+                        android:id="@+id/tv_health_score"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Value"
@@ -193,6 +194,7 @@
                         android:text="@string/dx_hydration"
                         android:gravity="center" />
                     <TextView
+                        android:id="@+id/tv_hydration_value"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Value"
@@ -214,6 +216,7 @@
                         android:text="@string/dx_texture"
                         android:gravity="center" />
                     <TextView
+                        android:id="@+id/tv_texture_label"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Value"
@@ -259,6 +262,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_acne" />
                     <TextView
+                        android:id="@+id/tv_acne_level"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
@@ -280,6 +284,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_comedones" />
                     <TextView
+                        android:id="@+id/tv_comedones_level"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
@@ -309,6 +314,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_blackheads" />
                     <TextView
+                        android:id="@+id/tv_blackheads_level"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
@@ -330,6 +336,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_whiteheads" />
                     <TextView
+                        android:id="@+id/tv_whiteheads_level"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
@@ -359,6 +366,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_dark_spots" />
                     <TextView
+                        android:id="@+id/tv_dark_spots_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
@@ -380,6 +388,7 @@
                         style="@style/Text.DermaX.Body"
                         android:text="@string/dx_texture" />
                     <TextView
+                        android:id="@+id/tv_texture_percent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Label"
