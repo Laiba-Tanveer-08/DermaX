@@ -1,4 +1,3 @@
-
 package com.example.dermax
 
 import android.graphics.Color
@@ -100,11 +99,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Hide bottom navigation during onboarding and assistant screens
+        // Hide bottom navigation during onboarding, camera and assistant screens
         val fullScreenDestinations = setOf(
             R.id.welcomeFragment,
             R.id.profileSetupFragment,
             R.id.budgetFragment,
+            R.id.cameraFragment,
             R.id.assistantFragment
         )
 
