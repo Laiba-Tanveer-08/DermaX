@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name">DermaX</string>
-
-    <!-- Home Screen -->
     <string name="home_welcome">Welcome</string>
     <string name="home_greeting">Hello Laiba! \uD83D\uDC4B</string>
     <string name="home_subtitle">Your skin journey\nstarts here \u2661</string>
@@ -13,8 +11,6 @@
     <string name="quick_products">Products</string>
     <string name="quick_tips">Tips</string>
     <string name="quick_profile">Profile</string>
-
-    <!-- Skin Analysis Screen -->
     <string name="scan_title">Skin Analysis</string>
     <string name="scan_ai_powered">AI Powered</string>
     <string name="scan_analyzing">Analyzing your skin...</string>
@@ -25,33 +21,24 @@
     <string name="scan_step_hydration">Hydration Level</string>
     <string name="scan_step_texture">Skin Texture</string>
     <string name="scan_please_wait">Please Wait... \u2661</string>
-
-    <!-- Face Scanner / Result Screen -->
     <string name="result_title">Face Scanner</string>
     <string name="result_alert_title">Dark spot detected</string>
     <string name="result_alert_desc">Sunspot helps reveal brighter, smoother skin.</string>
     <string name="result_recommended">Recommended products</string>
     <string name="result_build_routine">Build my routine</string>
-
-    <!-- Routine Screen -->
     <string name="routine_title">Routine</string>
     <string name="routine_schedule_label">Your Skincare Schedule</string>
     <string name="routine_month_year">February 2026</string>
     <string name="routine_morning_steps">Morning\nSteps</string>
     <string name="routine_night_steps">Night\nSteps</string>
     <string name="routine_todays_todo">Today\'s Todo</string>
-
     <string name="dx_add_product_manually">Add Product Manually</string>
     <string name="dx_product_name">Product Name</string>
-
-    <!-- Add Product Dialog -->
     <string name="dx_e_g_cerave_moisturizing_lotion">e.g. CeraVe Moisturizing Lotion</string>
     <string name="dx_category">Category</string>
     <string name="dx_key_ingredient">Key Ingredient</string>
     <string name="dx_e_g_ceramides">e.g. Ceramides</string>
     <string name="dx_add_to_my_shelf">Add to My Shelf</string>
-
-    <!-- Budget Screen -->
     <string name="dx_back">Back</string>
     <string name="dx_step_2_of_2">STEP 2 OF 2</string>
     <string name="dx_skip">Skip</string>
@@ -67,8 +54,6 @@
     <string name="dx_100">$100+</string>
     <string name="dx_clinical">Clinical</string>
     <string name="dx_product_origin_preference">Product Origin Preference</string>
-
-    <!-- Budget Screen - Product Origin -->
     <string name="dx_local_skincare_products">Local Skincare Products</string>
     <string name="dx_easy_to_find_locally_affordable">Easy to find locally and affordable</string>
     <string name="dx_international_skincare_products">International Skincare Products</string>
@@ -76,8 +61,6 @@
     <string name="dx_both_local_international">Both Local &amp; International</string>
     <string name="dx_best_value_mix_tailored_to_your_go">Best value mix tailored to your goals</string>
     <string name="dx_start_ai_face_analysis">Start AI Face Analysis</string>
-
-    <!-- Rescan Screen -->
     <string name="dx_scheduled_rescan_2">Scheduled Rescan</string>
     <string name="dx_home">Home</string>
     <string name="dx_14_day_check_in_rescan_due">14-day check-in: Rescan due</string>
@@ -91,8 +74,6 @@
     <string name="dx_changes_since_last_scan">Changes Since Last Scan</string>
     <string name="dx_updated">Updated</string>
     <string name="dx_dark_spots">Dark Spots</string>
-
-    <!-- Rescan Screen - Additional Strings -->
     <string name="dx_18_2">18%</string>
     <string name="dx_hydration">Hydration</string>
     <string name="dx_14_3">14%</string>
@@ -101,8 +82,6 @@
     <string name="dx_recommended_routine_adjustment">Recommended Routine Adjustment</string>
     <string name="dx_t_zone_congestion_has_improved_sig">T-zone congestion has improved significantly. Continue your current routine.</string>
     <string name="dx_save_progress_adjust_routine">Save Progress &amp; Adjust Routine</string>
-
-    <!-- Weekly Plan Screen -->
     <string name="dx_weekly_skincare_plan">Weekly Skincare Plan</string>
     <string name="dx_ai_follow_ups">AI Follow-ups</string>
     <string name="dx_your_skincare_schedule">Your Skincare Schedule</string>
@@ -115,9 +94,6 @@
     <string name="dx_night_steps">Night Steps</string>
     <string name="dx_0_2">0/2</string>
     <string name="dx_daily_completion">Daily Completion</string>
-
-
-    <!-- Weekly Plan - Additional Strings -->
     <string name="dx_2_5_completed">2/5 Completed</string>
     <string name="dx_gentle_gel_cleanser">Gentle Gel Cleanser</string>
     <string name="dx_simple_refreshing_gel_wash_8_00_am">Simple Refreshing Gel Wash • 8:00 AM</string>
@@ -131,8 +107,6 @@
     <string name="dx_seal_hydration_overnight_9_35_pm">Seal hydration overnight • 9:35 PM</string>
     <string name="dx_weekly_reminder_pillowcase_spf_che">Weekly Reminder: Pillowcase &amp; SPF Check</string>
     <string name="dx_change_pillowcase_every_3_days_to">Change pillowcase every 3 days to keep your skin environment clean.</string>
-
-    <!-- Welcome Screen -->
     <string name="dx_dermax">DermaX</string>
     <string name="dx_ai_skincare_companion">AI Skincare Companion</string>
     <string name="dx_glow_with_gentle_ai_guided_care">Glow with gentle, AI-guided care.</string>
@@ -140,5 +114,230 @@
     <string name="dx_continue_with_google">Continue with Google</string>
     <string name="dx_start_skin_journey">Start Your Skin Journey</string>
     <string name="dx_go_to_home_dashboard">Go to Home Dashboard</string>
-
+    <string name="dx_product_scan">Product Scan</string>
+    <string name="dx_face_scan">Face Scan</string>
+    <string name="dx_progress">Progress</string>
+    <string name="dx_profile">Profile</string>
+    <string name="dx_welcome">Welcome</string>
+    <string name="dx_hello_laiba">Hello Laiba! 👋</string>
+    <string name="dx_your_skin_journey_starts_here">Your skin journey starts here</string>
+    <string name="dx_ai_skin_follow_up">AI Skin Follow-up</string>
+    <string name="dx_scheduled_rescan">Scheduled Rescan</string>
+    <string name="dx_active_profile_combination_dark_sp">Active Profile: Combination Skin • Dark Spots</string>
+    <string name="dx_day_10_of_routine_85_adherence">Day 10 of Routine • 85% Adherence</string>
+    <string name="dx_synced">Synced</string>
+    <string name="dx_hi_laiba_it_s_your_day_10_check_in">Hi Laiba! It’s your day 10 check-in.</string>
+    <string name="dx_following_100_feeling_calmer">Following your routine consistently • Feeling calmer</string>
+    <string name="dx_mild_tingling_on_cheeks">Mild tingling on cheeks</string>
+    <string name="dx_schedule_next_rescan">Schedule Next Rescan</string>
+    <string name="dx_next_reassessment_dec_18">Next reassessment: Dec 18</string>
+    <string name="dx_compare_against_your_dec_4_scan">Compare against your Dec 4 scan</string>
+    <string name="dx_rescan">Rescan</string>
+    <string name="dx_report_skin_changes_or_ask_a_quest">Report skin changes or ask a question...</string>
+    <string name="dx_send">Send</string>
+    <string name="dx_notifications">Notifications</string>
+    <string name="dx_discover_what_your_skin_needs_most">Discover what your skin needs most</string>
+    <string name="dx_my_skin_analysis">My Skin Analysis</string>
+    <string name="dx_your_quick_access">Your Quick Access</string>
+    <string name="dx_weekly_plan">Weekly Plan</string>
+    <string name="dx_routine">Routine</string>
+    <string name="dx_my_shelf">My Shelf</string>
+    <string name="dx_scan">Scan</string>
+    <string name="dx_ai_chat">AI Chat</string>
+    <string name="dx_current_skin_overview">Current Skin Overview</string>
+    <string name="dx_ai_estimated_traits_health_86">AI-estimated traits • Health 86</string>
+    <string name="dx_78">78%</string>
+    <string name="dx_improving">Improving</string>
+    <string name="dx_mild">Mild</string>
+    <string name="dx_today_s_routine">Today\'s Routine</string>
+    <string name="dx_1_2_am_done">1/2 AM Done</string>
+    <string name="dx_simple_refreshing_gel_wash">Simple Refreshing Gel Wash</string>
+    <string name="dx_completed_at_8_05_am">Completed at 8:05 AM</string>
+    <string name="dx_vitamin_c_niacinamide_serum">Vitamin C + Niacinamide Serum</string>
+    <string name="dx_up_next_2_3_drops">Up next • 2–3 drops</string>
+    <string name="dx_ai_follow_up">AI Follow-up</string>
+    <string name="dx_day_10_check_in_due">Day 10 check-in due</string>
+    <string name="dx_next_rescan">Next Rescan</string>
+    <string name="dx_dec_18_4_days_left">Dec 18 • 4 days left</string>
+    <string name="dx_scan_product">Scan Product</string>
+    <string name="dx_open_camera">Open Camera</string>
+    <string name="dx_check_before_you_buy">Check Before You Buy</string>
+    <string name="dx_scan_packaging_or_upload_a_label_f">Scan packaging or upload a product label for an ingredient check.</string>
+    <string name="dx_ai_check">AI Check</string>
+    <string name="dx_scan_camera">Scan with Camera</string>
+    <string name="dx_upload_image">Upload Image</string>
+    <string name="dx_try_sample">Try Sample</string>
+    <string name="dx_niacinamide_serum">Niacinamide Serum</string>
+    <string name="dx_fragranced_scrub">Fragranced Scrub</string>
+    <string name="dx_92_compatible">92% Compatible</string>
+    <string name="dx_fits_am_routine">Fits AM Routine</string>
+    <string name="dx_glowboost_niacinamide_5_zinc">GlowBoost Niacinamide 5% + Zinc</string>
+    <string name="dx_brightening_pore_balancing_serum">Brightening and pore-balancing serum</string>
+    <string name="dx_compatibility_summary">Compatibility Summary</string>
+    <string name="dx_well_suited_for_your_combination_s">Well suited for your combination skin</string>
+    <string name="dx_important_ingredients_benefits">Important Ingredients &amp; Benefits</string>
+    <string name="dx_niacinamide_5_fades_dark_spots">Niacinamide 5% helps fade dark spots</string>
+    <string name="dx_zinc_pca_balances_t_zone">Zinc PCA helps balance the T-zone</string>
+    <string name="dx_panthenol_soothes_barrier">Panthenol soothes the skin barrier</string>
+    <string name="dx_irritants_caution_check">Irritants &amp; Caution Check</string>
+    <string name="dx_no_alcohol_synthetic_fragrance_or">No alcohol, synthetic fragrance, or harsh irritants</string>
+    <string name="dx_your_current_shelf">Your Current Shelf</string>
+    <string name="dx_add_product">Add Product</string>
+    <string name="dx_what_are_you_using_right_now">What are you using right now?</string>
+    <string name="dx_capture_upload_or_add_your_existin">Capture, upload, or add your existing products</string>
+    <string name="dx_camera">Camera</string>
+    <string name="dx_gallery">Gallery</string>
+    <string name="dx_manual">Manual</string>
+    <string name="dx_identified_products">Identified Products</string>
+    <string name="dx_3_items">3 Items</string>
+    <string name="dx_cleanser">Cleanser</string>
+    <string name="dx_barrier_safe">Barrier Safe</string>
+    <string name="dx_panthenol_soap_free_am_pm">Panthenol • Soap-free • AM/PM</string>
+    <string name="dx_delete_product">Delete Product</string>
+    <string name="dx_scrub">Scrub</string>
+    <string name="dx_caution">Caution</string>
+    <string name="dx_apricot_walnut_facial_scrub">Apricot Walnut Facial Scrub</string>
+    <string name="dx_physical_grains_fragrance_3x_week">Physical grains • Fragrance • 3x weekly</string>
+    <string name="dx_sunscreen">Sunscreen</string>
+    <string name="dx_hyaluronic_acid_broad_spectrum_am">Hyaluronic Acid • Broad Spectrum • AM</string>
+    <string name="dx_build_my_personalized_routine">Build My Personalized Routine</string>
+    <string name="dx_step_1_of_2">STEP 1 OF 2</string>
+    <string name="dx_welcome_laiba">Welcome, Laiba!</string>
+    <string name="dx_tell_us_a_little_about_yourself_so">Tell us a little about yourself so we can personalize your skincare journey.</string>
+    <string name="dx_full_name">Full Name</string>
+    <string name="dx_enter_your_full_name">Enter your full name</string>
+    <string name="dx_email_address">Email Address</string>
+    <string name="dx_you_gmail_com">you@gmail.com</string>
+    <string name="dx_age">Age</string>
+    <string name="dx_23">23</string>
+    <string name="dx_location">Location</string>
+    <string name="dx_city_country">City, Country</string>
+    <string name="dx_please_fill_in_your_name_email_age">Please fill in your name, email, age, and location.</string>
+    <string name="dx_next_budget_preferences">Next: Budget &amp; Preferences</string>
+    <string name="dx_skin_progress">Skin Progress</string>
+    <string name="dx_new_scan">New Scan</string>
+    <string name="dx_30_days">30 Days</string>
+    <string name="dx_3_months">3 Months</string>
+    <string name="dx_all_scans">All Scans</string>
+    <string name="dx_scan_comparison">Scan Comparison</string>
+    <string name="dx_nov_18_vs_dec_14_2026">Nov 18 vs Dec 14, 2026</string>
+    <string name="dx_14_clearer">14% Clearer</string>
+    <string name="dx_health_72_redness">Health 72 • Redness</string>
+    <string name="dx_dec_14">Dec 14</string>
+    <string name="dx_health_86_calm">Health 86 • Calm</string>
+    <string name="dx_visible_skin_trends">Visible Skin Trends</string>
+    <string name="dx_hydration_dark_spot_calm_across_4">Hydration and dark spots improved across 4 scans.</string>
+    <string name="dx_nov_26">Nov 26</string>
+    <string name="dx_dec_05">Dec 05</string>
+    <string name="dx_visible_spots">Visible Spots</string>
+    <string name="dx_ai_progress_summary">AI Progress Summary</string>
+    <string name="dx_88_routine_adherence">88% Routine Adherence</string>
+    <string name="dx_your_cheek_dark_spots_have_softene">Your cheek dark spots have softened, and your skin texture is improving.</string>
+    <string name="dx_run_scheduled_rescan">Run Scheduled Rescan</string>
+    <string name="dx_your_ai_routine">Your AI Routine</string>
+    <string name="dx_weekly_plan_2">Weekly Plan</string>
+    <string name="dx_tailored_for_dark_spots_blackheads">Tailored for dark spots and blackheads</string>
+    <string name="dx_1">1</string>
+    <string name="dx_2">2</string>
+    <string name="dx_3">3</string>
+    <string name="dx_4">4</string>
+    <string name="dx_14">14</string>
+    <string name="dx_14_2">14</string>
+    <string name="dx_18">18</string>
+    <string name="dx_2_areas">2 Areas</string>
+    <string name="dx_3_steps_evening">3 Steps Evening</string>
+    <string name="dx_4_steps_daily">4 Steps Daily</string>
+    <string name="dx_morning_am">Morning (AM)</string>
+    <string name="dx_night_pm">Night (PM)</string>
+    <string name="dx_morning_application_order">Morning Application Order</string>
+    <string name="dx_night_application_order">Night Application Order</string>
+    <string name="dx_mon">Mon</string>
+    <string name="dx_45_mo">$45/mo</string>
+    <string name="dx_combination">Combination</string>
+    <string name="dx_edit_profile">Edit Profile</string>
+    <string name="dx_edit_profile_budget">Edit Profile &amp; Budget</string>
+    <string name="dx_lahore_pk_age_23">Lahore, PK • Age 23</string>
+    <string name="dx_laiba_tariq">Laiba Tariq</string>
+    <string name="dx_local_intl">Local &amp; International</string>
+    <string name="dx_log_out">Log Out</string>
+    <string name="dx_main_concerns">Main Concerns</string>
+    <string name="dx_monthly_budget">Monthly Budget</string>
+    <string name="dx_my_profile">My Profile</string>
+    <string name="dx_product_preference">Product Preference</string>
+    <string name="dx_skin_routine_profile">Skin &amp; Routine Profile</string>
+    <string name="dx_skin_type">Skin Type</string>
+    <string name="dx_ai_skincare_follow_ups">AI Skincare Follow-ups</string>
+    <string name="dx_scheduled_rescanning">Scheduled Rescanning</string>
+    <string name="dx_ai_face_analysis">AI Face Analysis</string>
+    <string name="dx_ai_powered">AI Powered</string>
+    <string name="dx_analyzing_your_skin">Analyzing Your Skin</string>
+    <string name="dx_capture_scan">Capture Scan</string>
+    <string name="dx_face_natural_daylight_remove_glass">Face the camera in natural daylight and remove glasses.</string>
+    <string name="dx_reset">Reset</string>
+    <string name="dx_scanning_visible_pores_tone_and_hy">Scanning visible pores, skin tone and hydration...</string>
+    <string name="dx_tips_for_a_clear_scan">Tips for a Clear Scan</string>
+    <string name="dx_82_even">82% Even</string>
+    <string name="dx_86">86</string>
+    <string name="dx_acne">Acne</string>
+    <string name="dx_ai_skin_breakdown">AI Skin Breakdown</string>
+    <string name="dx_comedones">Comedones</string>
+    <string name="dx_dark_spots_2">Dark Spots</string>
+    <string name="dx_dark_spots_zone">Dark spots zone</string>
+    <string name="dx_detected_skin_zones">Detected Skin Zones</string>
+    <string name="dx_dryness_barrier">Dryness &amp; Barrier</string>
+    <string name="dx_hydration_zone">Hydration zone</string>
+    <string name="dx_left_cheek_dark_spots">Left cheek • Dark spots</string>
+    <string name="dx_low_1">Low</string>
+    <string name="dx_minimal">Minimal</string>
+    <string name="dx_skin_health">Skin Health</string>
+    <string name="dx_skin_texture">Skin Texture</string>
+    <string name="dx_smooth">Smooth</string>
+    <string name="dx_t_zone">T-Zone</string>
+    <string name="dx_tap_any_marker_to_inspect_visible">Tap any marker to inspect visible skin concerns.</string>
+    <string name="dx_texture">Texture</string>
+    <string name="dx_texture_zone">Texture zone</string>
+    <string name="dx_what_are_your_main_skin_concerns">What Are Your Main Skin Concerns?</string>
+    <string name="dx_whiteheads">Whiteheads</string>
+    <string name="dx_select_one_or_more_priorities_you">Select one or more priorities you want to focus on.</string>
+    <string name="dx_2_mild_post_blemish_dark_spots_det">2 mild post-blemish dark spots detected</string>
+    <string name="dx_ai_matched">AI Matched</string>
+    <string name="dx_apply_2_3_drops_onto_dry_skin_focu">Apply 2–3 drops onto dry skin, focusing on dark spots.</string>
+    <string name="dx_apply_a_thin_even_layer_over_face">Apply a thin, even layer over your face.</string>
+    <string name="dx_barrier_repair_every_night">Barrier Repair • Every night</string>
+    <string name="dx_brightening_every_morning">Brightening • Every morning</string>
+    <string name="dx_budget_45_mo_local_international_m">Budget: $45/mo • Local &amp; International</string>
+    <string name="dx_calmbarrier_ceramide_gel_cream">CalmBarrier Ceramide Gel Cream</string>
+    <string name="dx_cleanser_every_morning">Cleanser • Every morning</string>
+    <string name="dx_cleanser_every_night">Cleanser • Every night</string>
+    <string name="dx_coarse_walnut_shells_and_added_fra">Coarse walnut shells and added fragrance</string>
+    <string name="dx_dab_lightly_on_nose_and_forehead_o">Dab lightly on nose and forehead only.</string>
+    <string name="dx_exfoliant_2_3_nights_week_t_zone">Exfoliant • 2–3 nights/week • T-zone</string>
+    <string name="dx_fades_post_blemish_dark_spots">Fades post-blemish dark spots</string>
+    <string name="dx_gentle_ph">Gentle pH</string>
+    <string name="dx_glowboost_vitamin_c_niacinamide">GlowBoost Vitamin C + Niacinamide</string>
+    <string name="dx_great_uv_shield">Great UV Shield</string>
+    <string name="dx_keep_using_2">Keep Using</string>
+    <string name="dx_light_ceramide_gel_cream">Light Ceramide Gel Cream</string>
+    <string name="dx_massage_a_pea_sized_amount_onto_da">Massage a pea-sized amount onto damp skin and rinse thoroughly.</string>
+    <string name="dx_matches_your_45_budget_local_prefe">Matches your $45 budget and local preference.</string>
+    <string name="dx_moisturizer_every_morning">Moisturizer • Every morning</string>
+    <string name="dx_product_evaluation_picks">Product Evaluation &amp; Picks</string>
+    <string name="dx_recommended_additions">Recommended Additions</string>
+    <string name="dx_reconsider_or_replace_1">Reconsider or Replace</string>
+    <string name="dx_salicylic_acid_2_gentle_toner">Salicylic Acid 2% Gentle Toner</string>
+    <string name="dx_seals_in_moisture_overnight_so_you">Seals in moisture overnight so your skin feels comfortable.</string>
+    <string name="dx_simple_gel_wash">Simple Gel Wash</string>
+    <string name="dx_sunscreen_daily_reapply_every_3h">Sunscreen • Daily • Reapply every 3 hours</string>
+    <string name="dx_use_two_finger_lengths_across_face">Use two finger lengths across your face and neck.</string>
+    <string name="dx_uv_aqua_spf_50">UV Aqua SPF 50</string>
+    <string name="dx_view_weekly_skincare_plan">View Weekly Skincare Plan</string>
+    <string name="dx_wash_for_45_60_seconds_at_night_to">Wash for 45–60 seconds at night to remove dirt and sunscreen.</string>
+    <string name="dx_why_recommended_for_you">Why Recommended for You</string>
+    <string name="dx_continue_to_existing_products">Continue to Existing Products</string>
+    <string name="dx_dark_spots_blackheads">Dark Spots &amp; Blackheads</string>
+    <string name="dx_international">International</string>
+    <string name="dx_local_pick">Local Pick</string>
+    <string name="dx_oil_free_hydration_barrier_care">Oil-free hydration and barrier care</string>
+    <string name="dx_non_comedogenic_formula_keeps_chee">Non-comedogenic formula keeps cheeks comfortable.</string>
+    <string name="dx_note_dermax_provides_ai_assisted_s">Note: DermaX provides AI-assisted skincare insights. These suggestions are not a substitute for professional dermatological advice.</string>
 </resources>

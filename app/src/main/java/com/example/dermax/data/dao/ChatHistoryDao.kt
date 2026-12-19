@@ -20,4 +20,7 @@ interface ChatHistoryDao {
 
     @Query("SELECT * FROM ChatHistory WHERE userId = :userId ORDER BY timestamp, id")
     suspend fun getForUser(userId: Long): List<ChatHistory>
+
+    @Query("DELETE FROM ChatHistory WHERE userId = :userId")
+    suspend fun deleteAll(userId: Long)
 }

@@ -23,4 +23,8 @@ interface IngredientDao {
 
     @Query("SELECT * FROM Ingredients WHERE name LIKE '%' || :text || '%' ORDER BY name")
     suspend fun search(text: String): List<Ingredient>
+
+    // Product Scan: look up one ingredient by its exact name
+    @Query("SELECT * FROM Ingredients WHERE name = :name COLLATE NOCASE LIMIT 1")
+    suspend fun findByName(name: String): Ingredient?
 }

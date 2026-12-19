@@ -5,13 +5,21 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
+import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentBudgetBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class BudgetFragment : Fragment() {
+
     private var _binding: FragmentBudgetBinding? = null
     private val binding get() = _binding!!
+
+    private var selectedPreference: String = "BOTH"
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -24,29 +32,127 @@ class BudgetFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
-        binding.btnSkip.setOnClickListener { findNavController().navigate(R.id.homeFragment) }
-        binding.btnStartScan.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
 
-        val tiers = mapOf(binding.tierEssential to 25f, binding.tierBalanced to 45f, binding.tierClinical to 100f)
+        binding.btnBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
+        binding.btnSkip.setOnClickListener {
+            saveBudgetAndContinue(R.id.homeFragment)
+        }
+
+        binding.btnStartScan.setOnClickListener {
+            saveBudgetAndContinue(R.id.scanFragment)
+        }
+
+        val tiers = mapOf(
+            binding.tierEssential to 25f,
+            binding.tierBalanced to 45f,
+            binding.tierClinical to 100f
+        )
+
         fun showBudget(value: Float) {
             binding.tvBudget.text = "$" + value.toInt()
-            tiers.forEach { (tier, amount) -> tier.isSelected = amount == value }
+            tiers.forEach { (tier, amount) ->
+                tier.isSelected = amount == value
+            }
         }
+
         tiers.forEach { (tier, amount) ->
             tier.setOnClickListener {
                 binding.sliderBudget.value = amount
                 showBudget(amount)
             }
         }
-        binding.sliderBudget.addOnChangeListener { _, value, _ -> showBudget(value) }
-        showBudget(binding.sliderBudget.value)
 
-        val options = listOf(binding.optionLocal, binding.optionInternational, binding.optionBoth)
-        options.forEach { option ->
-            option.setOnClickListener { options.forEach { it.isSelected = it == option } }
+        binding.sliderBudget.addOnChangeListener { _, value, _ ->
+            showBudget(value)
         }
-        binding.optionBoth.isSelected = true
+
+        val options = listOf(
+            binding.optionLocal to "LOCAL",
+            binding.optionInternational to "INTERNATIONAL",
+            binding.optionBoth to "BOTH"
+        )
+
+        options.forEach { (optionView, preference) ->
+            optionView.setOnClickListener {
+                selectedPreference = preference
+                options.forEach { (viewOption, _) ->
+                    viewOption.isSelected = viewOption == optionView
+                }
+            }
+        }
+
+        loadSavedBudget(::showBudget, options)
+    }
+
+    private fun loadSavedBudget(
+        showBudget: (Float) -> Unit,
+        options: List<Pair<View, String>>
+    ) {
+        val appContext = requireContext().applicationContext
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val user = withContext(Dispatchers.IO) {
+                AppDatabase.getInstance(appContext).userDao().getCurrent()
+            }
+
+            if (_binding == null || user == null) return@launch
+
+            val savedAmount = user.budgetAmount.coerceIn(
+                binding.sliderBudget.valueFrom,
+                binding.sliderBudget.valueTo
+            )
+
+            binding.sliderBudget.value = savedAmount
+            showBudget(savedAmount)
+
+            selectedPreference = user.productPreference
+                .uppercase()
+                .let {
+                    if (it in listOf("LOCAL", "INTERNATIONAL", "BOTH")) it else "BOTH"
+                }
+
+            options.forEach { (optionView, preference) ->
+                optionView.isSelected = preference == selectedPreference
+            }
+        }
+    }
+
+    private fun saveBudgetAndContinue(destinationId: Int) {
+        val amount = binding.sliderBudget.value
+        val preference = selectedPreference
+        val appContext = requireContext().applicationContext
+
+        binding.btnStartScan.isEnabled = false
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val userDao = AppDatabase.getInstance(appContext).userDao()
+                    val currentUser = userDao.getCurrent()
+
+                    if (currentUser != null) {
+                        userDao.update(
+                            currentUser.copy(
+                                budget = "$${amount.toInt()}/mo",
+                                budgetAmount = amount,
+                                productPreference = preference
+                            )
+                        )
+                    }
+                }
+
+                if (_binding != null) {
+                    findNavController().navigate(destinationId)
+                }
+            } catch (exception: Exception) {
+                if (_binding != null) {
+                    binding.btnStartScan.isEnabled = true
+                }
+            }
+        }
     }
 
     override fun onDestroyView() {

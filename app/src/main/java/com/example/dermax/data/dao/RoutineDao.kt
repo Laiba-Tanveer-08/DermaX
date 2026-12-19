@@ -23,4 +23,14 @@ interface RoutineDao {
 
     @Query("DELETE FROM Routines WHERE userId = :userId AND type = :type")
     suspend fun clear(userId: Long, type: String)
+
+    // day = MON, TUE, WED, THU, FRI, SAT, SUN  (Home "Today's routine", Weekly plan)
+    @Query(
+        "SELECT * FROM Routines WHERE userId = :userId AND type = :type " +
+        "AND (days = 'DAILY' OR ',' || days || ',' LIKE '%,' || :day || ',%') ORDER BY stepOrder"
+    )
+    suspend fun getStepsForDay(userId: Long, type: String, day: String): List<Routine>
+
+    @Query("SELECT * FROM Routines WHERE userId = :userId ORDER BY type DESC, stepOrder")
+    suspend fun getAllForUser(userId: Long): List<Routine>
 }

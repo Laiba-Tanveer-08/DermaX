@@ -5,6 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+/** Assistant screen: one row = one question and its answer. */
 @Entity(
     tableName = "ChatHistory",
     foreignKeys = [ForeignKey(
