@@ -18,6 +18,18 @@ interface SkinScanDao {
     @Delete
     suspend fun delete(item: SkinScan)
 
-    @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC")
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC, id DESC")
     suspend fun getForUser(userId: Long): List<SkinScan>
+
+    // Newest scan (Home overview, Scan result, Progress "latest")
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC, id DESC LIMIT 1")
+    suspend fun getLatest(userId: Long): SkinScan?
+
+    // The scan before the newest one (Progress / Rescan "before vs now")
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC, id DESC LIMIT 1 OFFSET 1")
+    suspend fun getPrevious(userId: Long): SkinScan?
+
+    // Oldest scan first, for trend lines on the Progress screen
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId AND date >= :fromDate ORDER BY date, id")
+    suspend fun getSince(userId: Long, fromDate: String): List<SkinScan>
 }

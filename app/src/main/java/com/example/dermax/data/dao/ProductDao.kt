@@ -18,6 +18,22 @@ interface ProductDao {
     @Delete
     suspend fun delete(item: Product)
 
-    @Query("SELECT * FROM Products WHERE userId = :userId ORDER BY name")
+    // My Products screen: only products the user owns
+    @Query("SELECT * FROM Products WHERE userId = :userId AND status = 'OWNED' ORDER BY name")
     suspend fun getForUser(userId: Long): List<Product>
+
+    // Every status together
+    @Query("SELECT * FROM Products WHERE userId = :userId ORDER BY name")
+    suspend fun getAllForUser(userId: Long): List<Product>
+
+    // status = OWNED / SCANNED / RECOMMENDED
+    @Query("SELECT * FROM Products WHERE userId = :userId AND status = :status ORDER BY name")
+    suspend fun getByStatus(userId: Long, status: String): List<Product>
+
+    @Query("SELECT * FROM Products WHERE id = :id")
+    suspend fun getById(id: Long): Product?
+
+    // Delete button on a My Products card
+    @Query("DELETE FROM Products WHERE id = :id")
+    suspend fun deleteById(id: Long)
 }
