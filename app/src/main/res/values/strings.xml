@@ -40,4 +40,105 @@
     <string name="routine_morning_steps">Morning\nSteps</string>
     <string name="routine_night_steps">Night\nSteps</string>
     <string name="routine_todays_todo">Today\'s Todo</string>
+
+    <string name="dx_add_product_manually">Add Product Manually</string>
+    <string name="dx_product_name">Product Name</string>
+
+    <!-- Add Product Dialog -->
+    <string name="dx_e_g_cerave_moisturizing_lotion">e.g. CeraVe Moisturizing Lotion</string>
+    <string name="dx_category">Category</string>
+    <string name="dx_key_ingredient">Key Ingredient</string>
+    <string name="dx_e_g_ceramides">e.g. Ceramides</string>
+    <string name="dx_add_to_my_shelf">Add to My Shelf</string>
+
+    <!-- Budget Screen -->
+    <string name="dx_back">Back</string>
+    <string name="dx_step_2_of_2">STEP 2 OF 2</string>
+    <string name="dx_skip">Skip</string>
+    <string name="dx_budget_product_preferences">Budget &amp; Product Preferences</string>
+    <string name="dx_helps_dermax_recommend_realistic_p">This helps DermaX recommend products that match your budget and preferences.</string>
+    <string name="dx_monthly_skincare_budget">Monthly Skincare Budget</string>
+    <string name="dx_slide_or_tap_a_tier">Slide or tap a budget tier</string>
+    <string name="dx_45">$45</string>
+    <string name="dx_25">$25</string>
+    <string name="dx_essential">Essential</string>
+    <string name="dx_45_2">$45–$100</string>
+    <string name="dx_balanced">Balanced</string>
+    <string name="dx_100">$100+</string>
+    <string name="dx_clinical">Clinical</string>
+    <string name="dx_product_origin_preference">Product Origin Preference</string>
+
+    <!-- Budget Screen - Product Origin -->
+    <string name="dx_local_skincare_products">Local Skincare Products</string>
+    <string name="dx_easy_to_find_locally_affordable">Easy to find locally and affordable</string>
+    <string name="dx_international_skincare_products">International Skincare Products</string>
+    <string name="dx_global_dermatologist_loved_formula">Global, dermatologist-loved formulas</string>
+    <string name="dx_both_local_international">Both Local &amp; International</string>
+    <string name="dx_best_value_mix_tailored_to_your_go">Best value mix tailored to your goals</string>
+    <string name="dx_start_ai_face_analysis">Start AI Face Analysis</string>
+
+    <!-- Rescan Screen -->
+    <string name="dx_scheduled_rescan_2">Scheduled Rescan</string>
+    <string name="dx_home">Home</string>
+    <string name="dx_14_day_check_in_rescan_due">14-day check-in: Rescan due</string>
+    <string name="dx_your_history_is_saved_just_capture">Your history is saved. Just capture a new scan to compare your progress.</string>
+    <string name="dx_nov_18">Nov 18</string>
+    <string name="dx_baseline_nov_18">Baseline • Nov 18</string>
+    <string name="dx_today">Today</string>
+    <string name="dx_new_scan_today">New Scan • Today</string>
+    <string name="dx_capture_compare">Capture &amp; Compare</string>
+    <string name="dx_upload_photo">Upload Photo</string>
+    <string name="dx_changes_since_last_scan">Changes Since Last Scan</string>
+    <string name="dx_updated">Updated</string>
+    <string name="dx_dark_spots">Dark Spots</string>
+
+    <!-- Rescan Screen - Additional Strings -->
+    <string name="dx_18_2">18%</string>
+    <string name="dx_hydration">Hydration</string>
+    <string name="dx_14_3">14%</string>
+    <string name="dx_blackheads">Blackheads</string>
+    <string name="dx_25_2">25%</string>
+    <string name="dx_recommended_routine_adjustment">Recommended Routine Adjustment</string>
+    <string name="dx_t_zone_congestion_has_improved_sig">T-zone congestion has improved significantly. Continue your current routine.</string>
+    <string name="dx_save_progress_adjust_routine">Save Progress &amp; Adjust Routine</string>
+
+    <!-- Weekly Plan Screen -->
+    <string name="dx_weekly_skincare_plan">Weekly Skincare Plan</string>
+    <string name="dx_ai_follow_ups">AI Follow-ups</string>
+    <string name="dx_your_skincare_schedule">Your Skincare Schedule</string>
+    <string name="dx_december_2026">December 2026</string>
+    <string name="dx_bha_night">BHA Night</string>
+    <string name="dx_previous_week">Previous Week</string>
+    <string name="dx_next_week">Next Week</string>
+    <string name="dx_morning_steps">Morning Steps</string>
+    <string name="dx_2_3">2/3</string>
+    <string name="dx_night_steps">Night Steps</string>
+    <string name="dx_0_2">0/2</string>
+    <string name="dx_daily_completion">Daily Completion</string>
+
+
+    <!-- Weekly Plan - Additional Strings -->
+    <string name="dx_2_5_completed">2/5 Completed</string>
+    <string name="dx_gentle_gel_cleanser">Gentle Gel Cleanser</string>
+    <string name="dx_simple_refreshing_gel_wash_8_00_am">Simple Refreshing Gel Wash • 8:00 AM</string>
+    <string name="dx_vitamin_c_niacinamide">Vitamin C + Niacinamide</string>
+    <string name="dx_2_3_drops_on_damp_skin_8_05_am">2–3 drops on damp skin • 8:05 AM</string>
+    <string name="dx_uv_aqua_rich_spf_50">UV Aqua Rich SPF 50</string>
+    <string name="dx_two_finger_lengths_8_10_am">Two finger lengths • 8:10 AM</string>
+    <string name="dx_salicylic_acid_2_toner">Salicylic Acid 2% Toner</string>
+    <string name="dx_t_zone_only_for_blackheads_9_30_pm">T-zone only for blackheads • 9:30 PM</string>
+    <string name="dx_calmbarrier_gel_cream">CalmBarrier Gel Cream</string>
+    <string name="dx_seal_hydration_overnight_9_35_pm">Seal hydration overnight • 9:35 PM</string>
+    <string name="dx_weekly_reminder_pillowcase_spf_che">Weekly Reminder: Pillowcase &amp; SPF Check</string>
+    <string name="dx_change_pillowcase_every_3_days_to">Change pillowcase every 3 days to keep your skin environment clean.</string>
+
+    <!-- Welcome Screen -->
+    <string name="dx_dermax">DermaX</string>
+    <string name="dx_ai_skincare_companion">AI Skincare Companion</string>
+    <string name="dx_glow_with_gentle_ai_guided_care">Glow with gentle, AI-guided care.</string>
+    <string name="dx_analyze_your_skin_evaluate_your_pr">Analyze your skin, evaluate your products and build a personalized skincare routine.</string>
+    <string name="dx_continue_with_google">Continue with Google</string>
+    <string name="dx_start_skin_journey">Start Your Skin Journey</string>
+    <string name="dx_go_to_home_dashboard">Go to Home Dashboard</string>
+
 </resources>

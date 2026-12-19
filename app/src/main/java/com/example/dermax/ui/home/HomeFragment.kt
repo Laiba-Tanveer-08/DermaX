@@ -9,12 +9,14 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
 import com.example.dermax.databinding.FragmentHomeBinding
-import com.example.dermax.ui.common.PastelMeshView
-import com.example.dermax.ui.common.applyTopSystemBarInset
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+
+    private fun toast(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,31 +29,29 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.btnStartAnalysis.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
+        binding.tileRoutine.setOnClickListener { findNavController().navigate(R.id.routineFragment) }
+        binding.tileShelf.setOnClickListener { findNavController().navigate(R.id.productsFragment) }
+        binding.tileScan.setOnClickListener { findNavController().navigate(R.id.productScanFragment) }
+        binding.tileChat.setOnClickListener { findNavController().navigate(R.id.assistantFragment) }
+        binding.btnWeeklyPlan.setOnClickListener { findNavController().navigate(R.id.weeklyPlanFragment) }
+        binding.btnProgress.setOnClickListener { findNavController().navigate(R.id.progressFragment) }
+        binding.cardFollowup.setOnClickListener { findNavController().navigate(R.id.assistantFragment) }
+        binding.cardRescan.setOnClickListener { findNavController().navigate(R.id.rescanFragment) }
+        binding.btnNotifications.setOnClickListener { toast("No new skin alerts today") }
 
-        binding.meshBg.preset = PastelMeshView.Preset.HOME
-        binding.contentRoot.applyTopSystemBarInset(extraTopDp = 6)
-
-        binding.btnStartAnalysis.setOnClickListener {
-            findNavController().navigate(R.id.scanFragment)
+        val steps = listOf(binding.stepCleanser, binding.stepSerum)
+        fun updateCount() {
+            binding.tvRoutineCount.text = "${steps.count { it.isSelected }}/${steps.size} AM Done"
         }
-        binding.tileRoutine.setOnClickListener {
-            findNavController().navigate(R.id.routineFragment)
+        steps.forEach { step ->
+            step.setOnClickListener {
+                step.isSelected = !step.isSelected
+                updateCount()
+            }
         }
-        binding.tileProducts.setOnClickListener {
-            findNavController().navigate(R.id.productsFragment)
-        }
-        binding.tileTips.setOnClickListener {
-            findNavController().navigate(R.id.assistantFragment)
-        }
-        binding.tileProfile.setOnClickListener {
-            findNavController().navigate(R.id.profileSetupFragment)
-        }
-        binding.tvSeeAllQuick.setOnClickListener {
-            findNavController().navigate(R.id.ingredientsFragment)
-        }
-        binding.btnNotifications.setOnClickListener {
-            Toast.makeText(requireContext(), "No new skin alerts today", Toast.LENGTH_SHORT).show()
-        }
+        binding.stepCleanser.isSelected = true
+        updateCount()
     }
 
     override fun onDestroyView() {

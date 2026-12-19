@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="dx_categories">
+        <item>Moisturizer</item>
+        <item>Cleanser</item>
+        <item>Serum</item>
+        <item>Sunscreen</item>
+        <item>Toner</item>
+    </string-array>
+</resources>
