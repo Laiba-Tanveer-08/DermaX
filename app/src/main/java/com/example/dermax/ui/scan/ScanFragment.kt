@@ -1,6 +1,5 @@
 package com.example.dermax.ui.scan
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -14,7 +13,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.TooltipCompat
-import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -38,13 +36,6 @@ class ScanFragment : Fragment() {
 
     private val analyzer = SkinAnalyzer()
     private var analysisJob: Job? = null
-    private var photoUri: Uri? = null
-
-    // Runs after the camera app closes. "saved" is false if the user cancelled.
-    private val takePhoto =
-        registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-            if (saved) photoUri?.let { showPhoto(it) }
-        }
 
     // Runs after the user picks an image. "uri" is null if the user cancelled.
     private val pickPhoto =
@@ -52,16 +43,9 @@ class ScanFragment : Fragment() {
             uri?.let { showPhoto(it) }
         }
 
+    // Opens our own camera screen (it has a back button and tooltips).
     private fun openCamera() {
-        val context = requireContext()
-        val file = File(context.cacheDir, "face_scan.jpg")
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        photoUri = uri
-        try {
-            takePhoto.launch(uri)
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(context, "No camera app found", Toast.LENGTH_SHORT).show()
-        }
+        findNavController().navigate(R.id.action_scan_to_camera)
     }
 
     private fun showPhoto(uri: Uri) {
@@ -148,6 +132,14 @@ class ScanFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
+
+        // The camera screen sends the photo back through the navigation back stack.
+        val savedState = findNavController().currentBackStackEntry?.savedStateHandle
+        savedState?.getLiveData<String>(CameraFragment.RESULT_PHOTO_URI)
+            ?.observe(viewLifecycleOwner) { uriString ->
+                savedState.remove<String>(CameraFragment.RESULT_PHOTO_URI)
+                if (uriString != null) showPhoto(Uri.parse(uriString))
+            }
 
         binding.btnAction.setOnClickListener { showAnalyzing(false) }
         binding.btnCapture.setOnClickListener { openCamera() }
