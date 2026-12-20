@@ -101,7 +101,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Label"
-                    android:text="@string/dx_ai_powered"
+                    android:text="Visible-feature analysis"
                     android:layout_gravity="top|center_horizontal"
                     android:layout_marginTop="12dp"
                     android:background="@drawable/bg_dx_pill_white"
@@ -109,6 +109,17 @@
                     android:paddingVertical="4dp"
                     android:textColor="@color/dx_teal_dark" />
             </FrameLayout>
+            <!-- Shown when a photo cannot be analysed (no face, blurry, too dark, ...) -->
+            <TextView
+                android:id="@+id/tv_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Body"
+                android:background="@drawable/bg_dx_box_peach"
+                android:padding="12dp"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/dx_coral_dark"
+                android:visibility="gone" />
             <LinearLayout
                 android:id="@+id/layout_analyzing"
                 android:layout_width="match_parent"
@@ -131,7 +142,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Caption"
-                    android:text="@string/dx_scanning_visible_pores_tone_and_hy" />
+                    android:text="Checking photo quality and visible skin features..." />
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/layout_actions"
@@ -154,6 +165,14 @@
                     android:text="@string/dx_upload_photo"
                     android:layout_marginTop="4dp"
                     app:icon="@drawable/ic_dx_upload_file" />
+                <!-- Opens the newest REAL saved scan from the database -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_last_result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.DermaX.Button.Text"
+                    android:text="View last saved scan"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

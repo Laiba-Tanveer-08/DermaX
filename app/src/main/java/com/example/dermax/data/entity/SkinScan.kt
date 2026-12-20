@@ -10,6 +10,12 @@ import androidx.room.PrimaryKey
  * One row = one face scan.
  * Screens: Scan, Scan result, Home skin overview, Progress, Rescan.
  * All numbers are percentages (0-100) except the counts.
+ *
+ * REAL scans (isSample = false) come from the image-analysis engine. For them:
+ *   acne / redness / pigmentation / pores = 0-100 comparison index of that feature (0 when "not analyzed")
+ *   darkSpotCount = number of dark spots found      texture = 100 - roughness index ("% even")
+ *   healthScore, hydration, blackheads, comedones, whiteheads, skinTypeDetected = NOT measured, so 0 / ''
+ *   metricsJson = full result (every feature, its level, and which ones were "not analyzed")
  */
 @Entity(
     tableName = "SkinScans",
@@ -59,5 +65,26 @@ data class SkinScan(
 
     // 1 = demo data, so the app can tell it from a real scan
     @ColumnInfo(defaultValue = "0")
-    val isSample: Boolean = false
+    val isSample: Boolean = false,
+
+    // ---- added in database version 5 (real analysis) ----
+    // Exact time of the scan (epoch milliseconds). 0 for old rows.
+    @ColumnInfo(defaultValue = "0")
+    val createdAt: Long = 0,
+
+    // COMPLETED = every supported feature measured, PARTIAL = some "not analyzed", LEGACY = rows from before version 5
+    @ColumnInfo(defaultValue = "'LEGACY'")
+    val status: String = "LEGACY",
+
+    // Which analysis engine made the numbers, e.g. "dermax-heuristic-1.0"
+    @ColumnInfo(defaultValue = "''")
+    val analysisVersion: String = "",
+
+    // CAMERA or GALLERY
+    @ColumnInfo(defaultValue = "''")
+    val imageSource: String = "",
+
+    // Full result as JSON (see SkinResultJson)
+    @ColumnInfo(defaultValue = "''")
+    val metricsJson: String = ""
 )
