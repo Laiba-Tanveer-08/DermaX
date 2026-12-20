@@ -370,6 +370,32 @@
                     android:text="@string/dx_your_cheek_dark_spots_have_softene"
                     android:layout_marginTop="8dp" />
             </LinearLayout>
+            <!-- Scan history: every saved real scan with a bin button (filled in code; hidden when there are no scans) -->
+            <LinearLayout
+                android:id="@+id/card_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dx_card"
+                android:padding="16dp"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="Scan history" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="All your saved face scans. Tap the bin to delete one." />
+                <LinearLayout
+                    android:id="@+id/layout_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
     <LinearLayout

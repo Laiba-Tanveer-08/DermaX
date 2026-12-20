@@ -53,16 +53,37 @@
             android:padding="16dp"
             android:layout_marginTop="12dp"
             android:orientation="vertical">
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Text.DermaX.Subtitle"
-                android:text="Your scan" />
-            <TextView
-                android:id="@+id/tv_scan_date"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                style="@style/Text.DermaX.Caption" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Subtitle"
+                        android:text="Your scan" />
+                    <TextView
+                        android:id="@+id/tv_scan_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Text.DermaX.Caption" />
+                </LinearLayout>
+                <!-- Same bin button as My Products. Hidden for demo scans. -->
+                <ImageButton
+                    android:id="@+id/btn_delete_scan"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_dx_circle_peach"
+                    android:contentDescription="Delete this skin analysis"
+                    android:src="@drawable/ic_dx_delete"
+                    android:visibility="gone" />
+            </LinearLayout>
             <ImageView
                 android:id="@+id/img_scan"
                 android:layout_width="match_parent"

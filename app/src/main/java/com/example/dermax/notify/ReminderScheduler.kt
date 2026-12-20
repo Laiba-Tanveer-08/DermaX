@@ -70,6 +70,7 @@ object ReminderScheduler {
     suspend fun ensureReminders(context: Context, userId: Long): List<Reminder> {
         val dao = AppDatabase.getInstance(context.applicationContext).reminderDao()
         var all = dao.getForUser(userId)
+        retireLegacy(context, all)   // an old demo reminder would otherwise ring a second time at 9 PM
         if (all.none { it.title == MORNING_TITLE }) {
             dao.insert(Reminder(userId = userId, title = MORNING_TITLE, time = DEFAULT_MORNING,
                 message = "Time for your morning routine", enabled = false))
@@ -102,8 +103,26 @@ object ReminderScheduler {
     suspend fun rescheduleAll(context: Context) {
         val db = AppDatabase.getInstance(context.applicationContext)
         val user = db.userDao().getCurrent() ?: return
-        db.reminderDao().getForUser(user.id).forEach {
+        val rows = db.reminderDao().getForUser(user.id)
+        retireLegacy(context, rows)
+        rows.filter { isManaged(it) }.forEach {
             if (it.enabled) schedule(context, it) else cancel(context, it)
+        }
+    }
+
+    /** True for the two reminders the Weekly plan screen controls (morning and night). */
+    private fun isManaged(reminder: Reminder) = reminder.title == MORNING_TITLE || reminder.title == NIGHT_TITLE
+
+    /**
+     * The demo data contains an extra, already switched-ON "Evening routine" reminder that the Weekly plan
+     * screen cannot show or turn off. It would ring at the same time as the real night reminder (a duplicate),
+     * so it is switched off and its alarm is cancelled. Nothing is deleted.
+     */
+    private suspend fun retireLegacy(context: Context, rows: List<Reminder>) {
+        val dao = AppDatabase.getInstance(context.applicationContext).reminderDao()
+        rows.filter { !isManaged(it) && it.enabled }.forEach {
+            cancel(context, it)
+            dao.update(it.copy(enabled = false))
         }
     }
 
@@ -114,8 +133,14 @@ object ReminderScheduler {
         return alarmManager.canScheduleExactAlarms()
     }
 
-    fun schedule(context: Context, reminder: Reminder) {
-        val triggerAt = nextTriggerMillis(reminder.time) ?: return
+    /**
+     * Sets (or replaces) the alarm of one reminder. The alarm has a fixed id (the reminder's row id), so
+     * calling this again with a new time REPLACES the old alarm instead of adding a second one.
+     * Morning and night have different row ids, so they never overwrite each other.
+     */
+    fun schedule(context: Context, reminder: Reminder, now: LocalDateTime = LocalDateTime.now()) {
+        val triggerAt = nextTriggerMillis(reminder.time, now) ?: return
+        ReminderReceiver.ensureChannel(context)
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pending = pendingIntent(context, reminder)
         Log.d("DermaXReminder", "schedule ${reminder.title} at ${Date(triggerAt)} exactAllowed=${canScheduleExact(context)}")
@@ -130,6 +155,13 @@ object ReminderScheduler {
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending)
         }
     }
+
+    /**
+     * Used right after an alarm fired: always picks TOMORROW (the +1 minute stops an alarm that arrives a few
+     * seconds early from being set again for the same minute, which would show the notification twice).
+     */
+    fun scheduleNext(context: Context, reminder: Reminder) =
+        schedule(context, reminder, LocalDateTime.now().plusMinutes(1))
 
     fun cancel(context: Context, reminder: Reminder) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager

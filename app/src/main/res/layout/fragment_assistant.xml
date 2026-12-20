@@ -116,11 +116,12 @@
                         app:tint="@color/dx_white"
                         android:importantForAccessibility="no" />
                     <TextView
+                        android:id="@+id/tv_greeting"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         style="@style/Text.DermaX.Body"
-                        android:text="@string/dx_hi_laiba_it_s_your_day_10_check_in"
+                        android:text="Hi! How is your skin feeling today?"
                         android:background="@drawable/bg_dx_row"
                         android:padding="12dp"
                         android:layout_marginStart="8dp" />

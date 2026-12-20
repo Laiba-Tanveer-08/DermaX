@@ -27,6 +27,10 @@ interface SkinScanDao {
     @Query("DELETE FROM SkinScans WHERE id = :id")
     suspend fun deleteById(id: Long)
 
+    // How many OTHER scans point to the same photo file (0 = the file is safe to delete with its scan)
+    @Query("SELECT COUNT(*) FROM SkinScans WHERE imagePath = :path AND id != :exceptId")
+    suspend fun countOtherScansUsingImage(path: String, exceptId: Long): Int
+
     // ---- Real scans only (isSample = 0). Use these in Routine, Progress and Assistant. ----
     // Newest first. Scans from the same day are ordered by id, so a second scan never hides the first one.
     @Query("SELECT * FROM SkinScans WHERE userId = :userId AND isSample = 0 ORDER BY date DESC, id DESC")

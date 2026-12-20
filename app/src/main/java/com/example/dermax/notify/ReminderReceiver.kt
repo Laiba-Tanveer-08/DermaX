@@ -21,8 +21,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Fires when a reminder alarm goes off: shows "Time for your morning routine" (unless every step
- * of that period is already ticked today) and sets the alarm for the next day.
+ * Fires when a reminder alarm goes off: shows the DermaX notification ("DermaX – Morning Skincare" /
+ * "DermaX – Evening Skincare") and sets the alarm for the next day.
+ *
+ * The notification is ALWAYS shown when the alarm fires. Today's unticked routine steps are only an extra
+ * line in the expanded notification: if they cannot be read, or there are none, the reminder still appears.
  */
 class ReminderReceiver : BroadcastReceiver() {
 
@@ -36,29 +39,42 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val db = AppDatabase.getInstance(appContext)
-                val reminder = db.reminderDao().let { dao ->
-                    val user = db.userDao().getCurrent()
-                    user?.let { dao.getForUser(it.id).firstOrNull { r -> r.id == reminderId } }
-                }
-                Log.d(TAG, "reminder=${reminder?.title} enabled=${reminder?.enabled}")
-                if (reminder != null && reminder.enabled) {
-                    ReminderScheduler.schedule(appContext, reminder)   // tomorrow's alarm first
-                    val steps = RoutineTracker.remainingToday(appContext, ReminderScheduler.typeOf(reminder))
-                    Log.d(TAG, "steps still to do: ${steps.size}")
-                    if (steps.isNotEmpty()) {
-                        show(appContext, reminder.id.toInt(), reminder.message,
-                            "${steps.size} step${if (steps.size == 1) "" else "s"} to do: " +
-                                    steps.joinToString(", ") { it.category.ifBlank { it.productName } })
-                    }
-                }
+                handle(appContext, reminderId)
+            } catch (e: Exception) {
+                // Never let a problem here crash the app or swallow the next day's reminder
+                Log.e(TAG, "reminder failed", e)
             } finally {
                 pending.finish()
             }
         }
     }
 
-    private fun show(context: Context, id: Int, title: String, text: String) {
+    private suspend fun handle(appContext: Context, reminderId: Long) {
+        val db = AppDatabase.getInstance(appContext)
+        val user = db.userDao().getCurrent()
+        val reminder = user?.let { db.reminderDao().getForUser(it.id).firstOrNull { r -> r.id == reminderId } }
+        Log.d(TAG, "reminder=${reminder?.title} enabled=${reminder?.enabled}")
+        if (reminder == null || !reminder.enabled) return   // switched off (or deleted) after the alarm was set
+
+        // 1. Tomorrow's alarm first, so nothing below can stop the reminders of the coming days
+        runCatching { ReminderScheduler.scheduleNext(appContext, reminder) }
+            .onFailure { Log.e(TAG, "could not set tomorrow's alarm", it) }
+
+        // 2. Optional extra text. Any problem here only removes this line, never the notification.
+        val type = ReminderScheduler.typeOf(reminder)
+        val stepNames = runCatching {
+            RoutineTracker.remainingToday(appContext, type).map { it.category.ifBlank { it.productName } }
+        }.getOrDefault(emptyList())
+        Log.d(TAG, "steps still to do: ${stepNames.size}")
+
+        // 3. Show it
+        show(
+            appContext, reminder.id.toInt(),
+            ReminderTexts.title(type), ReminderTexts.message(type), ReminderTexts.stepsLine(stepNames)
+        )
+    }
+
+    private fun show(context: Context, id: Int, title: String, text: String, extraLine: String? = null) {
         val allowed = Build.VERSION.SDK_INT < 33 ||
                 ContextCompat.checkSelfPermission(context, ReminderScheduler.NOTIFICATION_PERMISSION) ==
                 PackageManager.PERMISSION_GRANTED
@@ -66,22 +82,23 @@ class ReminderReceiver : BroadcastReceiver() {
         Log.d(TAG, "show: permissionGranted=$allowed notificationsEnabled=$enabled")
         if (!allowed || !enabled) return
 
-        if (Build.VERSION.SDK_INT >= 26) {
-            val channel = NotificationChannel(CHANNEL_ID, "Routine reminders", NotificationManager.IMPORTANCE_HIGH)
-            channel.description = "Daily reminders for your morning and night skincare routine"
-            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-        }
+        ensureChannel(context)
         val open = PendingIntent.getActivity(
             context, id, Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val expanded = if (extraLine.isNullOrBlank()) text else "$text\n$extraLine"
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_bell)
+            .setSmallIcon(R.drawable.ic_stat_reminder)
             .setContentTitle(title)
             .setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(expanded))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            // Android 7.1 and older: priority + sound/vibration are what make the pop-up banner appear
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setDefaults(NotificationCompat.DEFAULT_ALL)
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
@@ -96,6 +113,20 @@ class ReminderReceiver : BroadcastReceiver() {
         private const val CHANNEL_ID = "routine_reminders_v2"
         private const val NOTIFICATION_BASE = 4200
         private const val TAG = "DermaXReminder"
+
+        /**
+         * Creates the notification channel (Android 8+). IMPORTANCE_HIGH is what allows the pop-up banner.
+         * Safe to call many times. Android never changes the importance of an existing channel: if the user
+         * lowered it in phone settings, only the user can raise it again.
+         */
+        fun ensureChannel(context: Context) {
+            if (Build.VERSION.SDK_INT < 26) return
+            val channel = NotificationChannel(CHANNEL_ID, "Routine reminders", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "Daily reminders for your morning and evening skincare routine"
+                enableVibration(true)
+            }
+            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
 
         /** Shows a notification right now (long-press the night reminder time on Weekly Plan). */
         fun sendTest(context: Context) {

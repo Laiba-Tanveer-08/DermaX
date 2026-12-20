@@ -1,6 +1,8 @@
 package com.example.dermax.ui.onboarding
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
@@ -52,11 +54,26 @@ class ProfileSetupFragment : Fragment() {
             binding.btnBack.visibility = View.INVISIBLE
         }
 
+        updateWelcome(binding.etName.text.toString())
+
+        binding.etName.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                updateWelcome(s?.toString().orEmpty())
+            }
+        })
+
         loadSavedProfile()
 
         binding.btnNext.setOnClickListener {
             saveProfile()
         }
+    }
+
+    private fun updateWelcome(name: String) {
+        val clean = name.trim()
+        binding.tvWelcome.text = if (clean.isEmpty()) "Welcome!" else "Welcome, $clean!"
     }
 
     private fun loadSavedProfile() {
