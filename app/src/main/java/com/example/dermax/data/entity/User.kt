@@ -31,11 +31,12 @@ data class User(
     val concerns: String = "",
     val sensitivities: String = "",
 
-    // Budget screen ("$45/mo" text, amount, Local / International / Both)
+    // Budget screen ("Rs 10,000/mo" text, amount in Rs, Local / International / Both)
     val budget: String = "",
 
+    // The SQL default stays 45 (it must match old databases); real values are saved in Rs
     @ColumnInfo(defaultValue = "45")
-    val budgetAmount: Float = 45f,
+    val budgetAmount: Float = 10000f,
 
     @ColumnInfo(defaultValue = "'BOTH'")
     val productPreference: String = "BOTH",

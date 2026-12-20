@@ -62,11 +62,11 @@ class AssistantChat(
 
         val system = PromptBuilder.systemPrompt(
             user = user,
-            latestScan = db.skinScanDao().getLatest(user.id),
-            previousScan = db.skinScanDao().getPrevious(user.id),
+            latestScan = db.skinScanDao().getLatestReal(user.id),
+            previousScan = db.skinScanDao().getPreviousReal(user.id),
             morning = db.routineDao().getSteps(user.id, Db.MORNING),
             night = db.routineDao().getSteps(user.id, Db.NIGHT),
-            products = db.productDao().getForUser(user.id),
+            products = db.productDao().getForRoutine(user.id),
             today = today
         )
 

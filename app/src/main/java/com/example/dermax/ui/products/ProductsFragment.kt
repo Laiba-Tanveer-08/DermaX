@@ -62,6 +62,9 @@ class ProductsFragment : Fragment() {
         binding.btnScanNew.setOnClickListener { findNavController().navigate(R.id.productScanFragment) }
         binding.btnAddManual.setOnClickListener { showAddDialog() }
 
+        // Step 6 -> step 7: check the products, then choose new ones, then get the routine
+        binding.btnContinue.setOnClickListener { findNavController().navigate(R.id.shelfCheckFragment) }
+
         loadProducts()
     }
 

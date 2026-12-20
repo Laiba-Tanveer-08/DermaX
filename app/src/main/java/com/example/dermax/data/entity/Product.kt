@@ -11,6 +11,7 @@ import androidx.room.PrimaryKey
  *  OWNED       -> My Products screen
  *  SCANNED     -> Product Scan screen result
  *  RECOMMENDED -> "Recommended additions" on the Routine screen
+ *  PLANNED     -> chosen on the Recommend screen, not bought yet (used in the routine)
  */
 @Entity(
     tableName = "Products",

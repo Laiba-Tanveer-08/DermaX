@@ -141,6 +141,7 @@
                         style="@style/Text.DermaX.Label"
                         android:text="@string/dx_monthly_budget" />
                     <TextView
+                        android:id="@+id/tv_budget_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Subtitle"

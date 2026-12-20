@@ -22,6 +22,14 @@ interface ProductDao {
     @Query("SELECT * FROM Products WHERE userId = :userId AND status = 'OWNED' ORDER BY name")
     suspend fun getForUser(userId: Long): List<Product>
 
+    // Routine, recommendations and the assistant: everything the user has or has chosen to buy.
+    // (OWNED = typed in, SCANNED = label scanned, PLANNED = picked on the Recommend screen)
+    @Query(
+        "SELECT * FROM Products WHERE userId = :userId " +
+                "AND status IN ('OWNED', 'SCANNED', 'PLANNED') ORDER BY name"
+    )
+    suspend fun getForRoutine(userId: Long): List<Product>
+
     // Every status together
     @Query("SELECT * FROM Products WHERE userId = :userId ORDER BY name")
     suspend fun getAllForUser(userId: Long): List<Product>

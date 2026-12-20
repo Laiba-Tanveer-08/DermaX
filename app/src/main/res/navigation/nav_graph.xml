@@ -73,6 +73,18 @@
         tools:layout="@layout/fragment_product_scan" />
 
     <fragment
+        android:id="@+id/shelfCheckFragment"
+        android:name="com.example.dermax.ui.products.ShelfCheckFragment"
+        android:label="Product Check"
+        tools:layout="@layout/fragment_shelf_check" />
+
+    <fragment
+        android:id="@+id/recommendFragment"
+        android:name="com.example.dermax.ui.products.RecommendFragment"
+        android:label="Choose Products"
+        tools:layout="@layout/fragment_recommend" />
+
+    <fragment
         android:id="@+id/routineFragment"
         android:name="com.example.dermax.ui.routine.RoutineFragment"
         android:label="Routine"

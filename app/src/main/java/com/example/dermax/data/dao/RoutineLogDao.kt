@@ -31,4 +31,16 @@ interface RoutineLogDao {
     // Assistant / Progress adherence: number of ticked steps in a range
     @Query("SELECT COUNT(*) FROM RoutineLogs WHERE userId = :userId AND completed = 1 AND date BETWEEN :from AND :to")
     suspend fun countCompleted(userId: Long, from: String, to: String): Int
+
+    // One step on one day (null = not ticked yet)
+    @Query("SELECT * FROM RoutineLogs WHERE routineId = :routineId AND date = :date LIMIT 1")
+    suspend fun getOne(routineId: Long, date: String): RoutineLog?
+
+    // Progress adherence: the whole date range
+    @Query("SELECT * FROM RoutineLogs WHERE userId = :userId AND completed = 1 AND date BETWEEN :from AND :to")
+    suspend fun getCompletedBetween(userId: Long, from: String, to: String): List<RoutineLog>
+
+    // Oldest tick (used for "All time" adherence)
+    @Query("SELECT MIN(date) FROM RoutineLogs WHERE userId = :userId AND completed = 1")
+    suspend fun firstCompletedDate(userId: Long): String?
 }

@@ -14,12 +14,14 @@ import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
 import com.example.dermax.ai.ProductRecommender
 import com.example.dermax.ai.Recommendation
-import com.example.dermax.ai.RoutineGenerator
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.data.Db
+import com.example.dermax.data.Money
 import com.example.dermax.data.entity.Routine
+import com.example.dermax.data.repository.RoutineBuilder
 import com.example.dermax.databinding.FragmentRoutineBinding
 import com.example.dermax.databinding.ItemRoutineStepBinding
+import com.example.dermax.ui.common.tip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -28,7 +30,6 @@ class RoutineFragment : Fragment() {
     private var _binding: FragmentRoutineBinding? = null
     private val binding get() = _binding!!
 
-    private val generator = RoutineGenerator()
     private val recommender = ProductRecommender()
 
     private fun showMorning(morning: Boolean) {
@@ -48,8 +49,10 @@ class RoutineFragment : Fragment() {
 
     /**
      * Loads the routine from the database and shows it.
-     * If the user has no routine yet (or regenerate = true), it is generated
-     * from the user's owned products and saved first.
+     * Before showing, the routine is brought up to date: if the profile, the chosen concern (after a
+     * scan) or the products changed since it was built, it is rebuilt automatically.
+     * regenerate = true rebuilds even if nothing changed (long-press on the title).
+     * Rebuilding keeps the ticked-off history of the steps.
      */
     private fun loadRoutine(regenerate: Boolean) {
         val appContext = requireContext().applicationContext
@@ -57,21 +60,10 @@ class RoutineFragment : Fragment() {
             val result = withContext(Dispatchers.IO) {
                 val db = AppDatabase.getInstance(appContext)
                 val user = db.userDao().getCurrent() ?: return@withContext null
+                if (regenerate) RoutineBuilder.rebuild(appContext) else RoutineBuilder.syncIfNeeded(appContext)
+
                 val routineDao = db.routineDao()
-
-                var morning = routineDao.getSteps(user.id, Db.MORNING)
-                var night = routineDao.getSteps(user.id, Db.NIGHT)
-
-                if (regenerate || (morning.isEmpty() && night.isEmpty())) {
-                    val owned = db.productDao().getForUser(user.id)
-                    val generated = generator.generate(user, owned)
-                    routineDao.clear(user.id, Db.MORNING)
-                    routineDao.clear(user.id, Db.NIGHT)
-                    generated.forEach { routineDao.insert(it) }
-                    morning = routineDao.getSteps(user.id, Db.MORNING)
-                    night = routineDao.getSteps(user.id, Db.NIGHT)
-                }
-                Pair(morning, night)
+                Pair(routineDao.getSteps(user.id, Db.MORNING), routineDao.getSteps(user.id, Db.NIGHT))
             } ?: return@launch
 
             // The screen may have been closed while we were loading
@@ -97,8 +89,8 @@ class RoutineFragment : Fragment() {
                 val user = db.userDao().getCurrent() ?: return@withContext emptyList()
                 recommender.recommend(
                     user = user,
-                    latestScan = db.skinScanDao().getLatest(user.id),
-                    owned = db.productDao().getForUser(user.id),
+                    latestScan = db.skinScanDao().getLatestReal(user.id),
+                    owned = db.productDao().getForRoutine(user.id),
                     max = 2
                 )
             }
@@ -219,14 +211,43 @@ class RoutineFragment : Fragment() {
         expandOnClick(binding.btnWhy2, binding.tvWhy2)
         loadRecommendations()
 
-        // TEMPORARY testing shortcut: long-press the title to rebuild the routine.
-        // Warning: this also clears the ticked-off history of the old routine steps.
+        // Testing shortcut: long-press the title to rebuild the routine (ticked history is kept).
         binding.tvTitle.setOnLongClickListener {
             loadRoutine(regenerate = true)
             true
         }
 
+        // Tooltips (long-press to see them)
+        binding.btnBack.tip("Go back")
+        binding.btnAction.tip("Open the weekly plan")
+        binding.btnWeeklyPlan.tip("Open the weekly checklist and reminders")
+        binding.tabMorning.tip("Steps to do in the morning")
+        binding.tabNight.tip("Steps to do at night")
+        binding.tvTitle.tip("Long-press the title to rebuild the routine")
+        binding.tvTailoredLine.tip("The skin concerns from your profile that this routine targets")
+        binding.tvBudgetLine.tip("Your monthly budget and product preference from your profile")
+
+        showBudgetLine()
         loadRoutine(regenerate = false)
+    }
+
+    // "Budget: Rs 10,000/mo • Local & International" from the saved profile
+    private fun showBudgetLine() {
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val user = withContext(Dispatchers.IO) { AppDatabase.getInstance(appContext).userDao().getCurrent() }
+            val b = _binding ?: return@launch
+            if (user == null) return@launch
+            val origin = when (user.productPreference) {
+                Db.LOCAL -> "Local"
+                Db.INTERNATIONAL -> "International"
+                else -> "Local & International"
+            }
+            b.tvBudgetLine.text = "Budget: ${Money.perMonth(user.budgetAmount)} • $origin"
+            val concerns = user.concerns.split(",").map { it.trim().lowercase() }.filter { it.isNotBlank() }
+            b.tvTailoredLine.text = if (concerns.isEmpty()) "Tailored for your skin"
+            else "Tailored for " + concerns.joinToString(", ")
+        }
     }
 
     override fun onDestroyView() {

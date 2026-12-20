@@ -88,6 +88,7 @@
             android:layout_marginTop="12dp"
             android:orientation="vertical">
             <FrameLayout
+                android:id="@+id/scan_frame"
                 android:layout_width="match_parent"
                 android:layout_height="320dp">
                 <ImageView
@@ -101,14 +102,38 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Label"
-                    android:text="@string/dx_ai_powered"
+                    android:text="Visible-feature analysis"
                     android:layout_gravity="top|center_horizontal"
                     android:layout_marginTop="12dp"
                     android:background="@drawable/bg_dx_pill_white"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="4dp"
                     android:textColor="@color/dx_teal_dark" />
+                <!-- Scanning visuals: tint + moving line, shown only while analysing -->
+                <View
+                    android:id="@+id/scan_tint"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#335A9F91"
+                    android:visibility="gone" />
+                <View
+                    android:id="@+id/scan_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#8CF5E1"
+                    android:visibility="gone" />
             </FrameLayout>
+            <!-- Shown when a photo cannot be analysed (no face, blurry, too dark, ...) -->
+            <TextView
+                android:id="@+id/tv_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Text.DermaX.Body"
+                android:background="@drawable/bg_dx_box_peach"
+                android:padding="12dp"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/dx_coral_dark"
+                android:visibility="gone" />
             <LinearLayout
                 android:id="@+id/layout_analyzing"
                 android:layout_width="match_parent"
@@ -128,10 +153,11 @@
                     android:text="@string/dx_analyzing_your_skin"
                     android:layout_marginTop="8dp" />
                 <TextView
+                    android:id="@+id/tv_analyzing_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Caption"
-                    android:text="@string/dx_scanning_visible_pores_tone_and_hy" />
+                    android:text="Checking photo quality..." />
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/layout_actions"
@@ -154,6 +180,14 @@
                     android:text="@string/dx_upload_photo"
                     android:layout_marginTop="4dp"
                     app:icon="@drawable/ic_dx_upload_file" />
+                <!-- Opens the newest REAL saved scan from the database -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_last_result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.DermaX.Button.Text"
+                    android:text="View last saved scan"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

@@ -68,4 +68,24 @@ class RoutineGeneratorTest {
         assertEquals(1L, cleanser.productId)
         assertEquals("08:00", cleanser.time)
     }
+
+    @Test
+    fun productMarkedReplaceIsLeftOutOfTheRoutine() {
+        val bad = Product(
+            userId = 1, name = "Bad Cleanser", brand = "B", category = "Cleanser",
+            ingredients = "Glycerin", verdict = Db.REPLACE
+        )
+        val routine = generator.generate(user, listOf(bad))
+        assertTrue(routine.none { it.productName == "Bad Cleanser" })
+    }
+
+    @Test
+    fun plannedProductIsInTheRoutineAndMarkedAsToBuy() {
+        val planned = Product(
+            id = 9, userId = 1, name = "New Cleanser", brand = "B", category = "Cleanser",
+            ingredients = "Glycerin", status = Db.PLANNED
+        )
+        val step = generator.generate(user, listOf(planned)).first { it.productName == "New Cleanser" }
+        assertTrue(step.reason.contains("still need to buy"))
+    }
 }

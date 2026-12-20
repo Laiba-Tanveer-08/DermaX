@@ -150,4 +150,64 @@ class ProgressCalculatorTest {
         assertTrue(text.contains("Hydration changed by -5%"))
         assertTrue(text.contains("visible spots by -10%"))
     }
+
+    // ---- real scans, filters that look the same, chart columns ----
+
+    private fun realScan(date: String, acne: Int = 30, redness: Int = 30, spots: Int = 40) = SkinScan(
+        userId = 1, date = date, acne = acne, redness = redness, pigmentation = spots, pores = 0
+    ) // healthScore and hydration stay 0, like a real face scan
+
+    @Test
+    fun realScansGetAHealthScoreFromWhatWasMeasured() {
+        assertEquals(67, ProgressCalculator.healthOf(realScan("2026-12-01")))
+        assertEquals(0, ProgressCalculator.healthOf(realScan("2026-12-01", 0, 0, 0)))
+        assertEquals(86, ProgressCalculator.healthOf(scan("2026-12-01", health = 86)))
+    }
+
+    @Test
+    fun realScansShowATrendAndNoMadeUpHydration() {
+        val c = ProgressCalculator.compare(
+            listOf(realScan("2026-12-01", 50, 40, 60), realScan("2026-12-14", 30, 30, 40))
+        )!!
+        assertEquals(Trend.IMPROVING, c.trend)
+        val text = ProgressCalculator.summaryText(listOf(c.before, c.after), c)
+        assertTrue(!text.contains("Hydration"))
+        assertEquals("Skin health 67% · Spots 40%", ProgressCalculator.statsLine(realScan("2026-12-01")))
+    }
+
+    @Test
+    fun filtersThatLookTheSameAreExplained() {
+        val recent = listOf(scan("2026-12-04"), scan("2026-12-10"), scan("2026-12-18"))
+        assertTrue(ProgressCalculator.rangeNote(recent, today, Range.LAST_30)!!.contains("same scans"))
+        assertNotNull(ProgressCalculator.rangeNote(recent, today, Range.LAST_90))
+        assertNotNull(ProgressCalculator.rangeNote(recent, today, Range.ALL))
+
+        val mixed = listOf(scan("2026-06-01"), scan("2026-10-20"), scan("2026-12-10"), scan("2026-12-18"))
+        assertNull(ProgressCalculator.rangeNote(mixed, today, Range.LAST_30))
+        assertNull(ProgressCalculator.rangeNote(mixed, today, Range.LAST_90))
+        assertNull(ProgressCalculator.rangeNote(mixed, today, Range.ALL))
+    }
+
+    @Test
+    fun periodLineShowsDatesAndCount() {
+        val scans = listOf(scan("2026-12-04"), scan("2026-12-10"), scan("2026-12-18"))
+        assertEquals("Dec 4 – Dec 18 · 3 scans", ProgressCalculator.periodLine(scans))
+        assertNull(ProgressCalculator.periodLine(emptyList()))
+    }
+
+    @Test
+    fun longHistoriesAreGroupedByWeekOrMonth() {
+        val few = listOf(scan("2026-12-04"), scan("2026-12-10"))
+        assertEquals(2, ProgressCalculator.columns(few, Range.LAST_90).size)
+
+        val twelveDays = (1..12).map { scan("2026-12-%02d".format(it)) }
+        assertEquals(6, ProgressCalculator.columns(twelveDays, Range.LAST_30).size)
+        val weekly = ProgressCalculator.columns(twelveDays, Range.LAST_90)
+        assertTrue(weekly.size < 6 && weekly.first().label.startsWith("Wk "))
+
+        val months = (3..12).map { scan("2026-%02d-15".format(it)) }
+        val monthly = ProgressCalculator.columns(months, Range.ALL)
+        assertEquals(6, monthly.size)
+        assertEquals("Dec", monthly.last().label)
+    }
 }

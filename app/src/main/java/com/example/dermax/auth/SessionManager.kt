@@ -46,6 +46,19 @@ object SessionManager {
         prefs(context).edit().remove(KEY_ACCOUNT_EMAIL).apply()
     }
 
+    // ---- The concern the user wants to work on first (chosen after the skin scan) ----
+
+    private fun targetKey(context: Context): String =
+        "target_concern_" + prefs(context).getString(KEY_ACCOUNT_EMAIL, "").orEmpty()
+
+    /** One word from Db.CONCERNS, or "" if the user has not chosen yet. */
+    fun targetConcern(context: Context): String =
+        prefs(context).getString(targetKey(context), "").orEmpty()
+
+    fun setTargetConcern(context: Context, concern: String) {
+        prefs(context).edit().putString(targetKey(context), concern).apply()
+    }
+
     /** The screen the app must open on. */
     fun startDestination(context: Context): Int = when {
         !isSignedIn(context) -> R.id.welcomeFragment
