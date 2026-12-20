@@ -92,13 +92,15 @@ class ProductRepository(private val db: AppDatabase) {
         linkDao.getProductsWithIngredient(userId, ingredientId)
 
     /**
-     * Every saved product (OWNED and SCANNED, not RECOMMENDED) with its ingredients.
+     * Every product on the user's shelf (OWNED and SCANNED, not RECOMMENDED or PLANNED) with its ingredients.
      * Pass excludeProductId to leave out the product you are comparing against.
      */
     suspend fun getSavedProducts(userId: Long, excludeProductId: Long? = null): List<SavedProduct> {
 
         val products = productDao.getAllForUser(userId)
-            .filter { it.status != Db.RECOMMENDED && it.id != excludeProductId }
+            .filter {
+                it.status != Db.RECOMMENDED && it.status != Db.PLANNED && it.id != excludeProductId
+            }
 
         val rowsByProduct = linkDao.getRowsForUser(userId).groupBy { it.productId }
 

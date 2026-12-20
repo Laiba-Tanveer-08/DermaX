@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Step 9: the user chooses products (Pakistani, international or both). The routine is built from the choices. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dx_screen"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <!-- Top bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_back"
+                style="@style/Widget.DermaX.RoundIcon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/dx_back"
+                android:src="@drawable/ic_dx_arrow_back" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Choose Products"
+                style="@style/Text.DermaX.Title" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="40dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_intro"
+            style="@style/Text.DermaX.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" />
+
+        <!-- Local / International / Both -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_origin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_local"
+                style="@style/Widget.DermaX.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="Pakistani" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_international"
+                style="@style/Widget.DermaX.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="International" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_both"
+                style="@style/Widget.DermaX.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:checked="true"
+                android:text="Both" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Sections and product cards are added here in Kotlin -->
+        <LinearLayout
+            android:id="@+id/list_sections"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+
+        <TextView
+            style="@style/Text.DermaX.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Budget-friendly, Mid-range and Premium show the price level. Prices in Rs change, so please check the shop. Read the label before you buy. This is not medical advice." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_build"
+            style="@style/Widget.DermaX.Button.Coral"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Build my routine"
+            app:icon="@drawable/ic_dx_arrow_forward" />
+    </LinearLayout>
+</ScrollView>

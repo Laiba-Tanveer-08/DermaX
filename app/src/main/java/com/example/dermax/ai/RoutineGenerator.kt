@@ -17,7 +17,7 @@ class RoutineGenerator {
     )
 
     // Strong actives, most important first. Only ONE is used on any given night.
-    private val actives = listOf("Retinol", "Glycolic Acid", "Salicylic Acid", "Benzoyl Peroxide")
+    private val actives = listOf("Retinol", "Glycolic Acid", "Salicylic Acid", "Benzoyl Peroxide", "Lactic Acid")
 
     // Fixed nights for each active. The nights never overlap, so strong products never meet.
     private val nightSlots = listOf(
@@ -28,17 +28,19 @@ class RoutineGenerator {
 
     /**
      * Builds the morning and night routine for a user.
-     * Pass only products the user owns (ProductDao.getForUser).
+     * Pass the products the user has or plans to buy (ProductDao.getForRoutine).
+     * Products marked REPLACE (by the shelf check) or that contain a sensitivity are left out.
+     * targetConcern = the concern the user chose to work on first ("" if none).
      * The returned rows are ready to insert into the Routines table.
      */
-    fun generate(user: User, products: List<Product>): List<Routine> {
-        val usable = products.filter { !triggersSensitivity(user, it) }
-        val morning = morningSteps(user, usable).toRoutines(user.id, Db.MORNING, 8 * 60, 5)
+    fun generate(user: User, products: List<Product>, targetConcern: String = ""): List<Routine> {
+        val usable = products.filter { !triggersSensitivity(user, it) && it.verdict != Db.REPLACE }
+        val morning = morningSteps(user, usable, targetConcern).toRoutines(user.id, Db.MORNING, 8 * 60, 5)
         val night = nightSteps(user, usable).toRoutines(user.id, Db.NIGHT, 21 * 60, 10)
         return morning + night
     }
 
-    private fun morningSteps(user: User, products: List<Product>): List<Step> {
+    private fun morningSteps(user: User, products: List<Product>, targetConcern: String): List<Step> {
         val steps = mutableListOf<Step>()
 
         steps += Step(
@@ -49,7 +51,7 @@ class RoutineGenerator {
         // Morning serum must not contain a strong active (those wait for the night).
         val serum = products.inCategory("Serum").firstOrNull { p -> actives.none { p.has(it) } }
         if (serum != null) {
-            steps += Step("Serum", serum, serum.name, concernsReason(user))
+            steps += Step("Serum", serum, serum.name, concernsReason(user, targetConcern))
         }
 
         steps += Step(
@@ -107,9 +109,11 @@ class RoutineGenerator {
         else -> "Keeps skin hydrated and balanced"
     }
 
-    private fun concernsReason(user: User): String =
-        if (user.concerns.isBlank()) "Targets your skin concerns"
-        else "Targets your concerns: ${user.concerns.replace(",", ", ")}"
+    private fun concernsReason(user: User, targetConcern: String): String = when {
+        targetConcern.isNotBlank() -> "Supports your main focus: $targetConcern"
+        user.concerns.isBlank() -> "Targets your skin concerns"
+        else -> "Targets your concerns: ${user.concerns.replace(",", ", ")}"
+    }
 
     private fun instructions(category: String) = when (category) {
         "Cleanser" -> "Massage on wet skin for 60 seconds, then rinse."
@@ -148,7 +152,11 @@ class RoutineGenerator {
             type = type,
             stepOrder = index + 1,
             productName = step.product?.name ?: step.suggestedName,
-            reason = step.reason,
+            reason = if (step.product?.status == Db.PLANNED) {
+                step.reason + ". You still need to buy this product"
+            } else {
+                step.reason
+            },
             productId = step.product?.id,
             category = step.category,
             frequency = step.frequency,

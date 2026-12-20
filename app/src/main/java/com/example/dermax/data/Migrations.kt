@@ -9,6 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  *  2 -> 3 : every new column has a DEFAULT, so old rows stay valid.
  *  3 -> 4 : ingredient relationships (see MIGRATION_3_4 below).
  *  4 -> 5 : real face analysis columns on SkinScans (see MIGRATION_4_5 below).
+ *  5 -> 6 : budgets were saved in dollars, now in rupees (data only, see MIGRATION_5_6 below).
  */
 object Migrations {
 
@@ -128,6 +129,36 @@ object Migrations {
             db.execSQL("ALTER TABLE SkinScans ADD COLUMN analysisVersion TEXT NOT NULL DEFAULT ''")
             db.execSQL("ALTER TABLE SkinScans ADD COLUMN imageSource TEXT NOT NULL DEFAULT ''")
             db.execSQL("ALTER TABLE SkinScans ADD COLUMN metricsJson TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 5 -> 6 : budget in Pakistani rupees
+    //
+    // No columns change. Old budgets were dollars ($25 / $45 / $100 tiers), so they are converted:
+    //   25 -> Rs 5,000    45 -> Rs 10,000    100 -> Rs 25,000
+    //   anything else -> dollars x 220, rounded to the nearest Rs 500 (inside the slider range)
+    // Only rows that still hold a dollar amount (below Rs 1,000) are touched, so running it twice is safe.
+    // ------------------------------------------------------------------
+    val MIGRATION_5_6 = object : Migration(5, 6) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "UPDATE Users SET budgetAmount = CASE " +
+                        "WHEN budgetAmount = 25 THEN 5000 " +
+                        "WHEN budgetAmount = 45 THEN 10000 " +
+                        "WHEN budgetAmount = 100 THEN 25000 " +
+                        "ELSE MIN(50000, MAX(1000, ROUND(budgetAmount * 220 / 500.0) * 500)) END " +
+                        "WHERE budgetAmount < 1000"
+            )
+            // The text shown on screen ("$45/mo") is rebuilt from the converted amount.
+            // (SQLite cannot add thousands separators, so this part is done in Kotlin.)
+            val rows = mutableListOf<Pair<Long, Int>>()
+            db.query("SELECT id, budgetAmount FROM Users WHERE budget LIKE '${'$'}%'").use { c ->
+                while (c.moveToNext()) rows += c.getLong(0) to c.getFloat(1).toInt()
+            }
+            rows.forEach { (id, amount) ->
+                db.execSQL("UPDATE Users SET budget = ? WHERE id = ?", arrayOf<Any>(Money.rs(amount) + "/mo", id))
+            }
         }
     }
 }

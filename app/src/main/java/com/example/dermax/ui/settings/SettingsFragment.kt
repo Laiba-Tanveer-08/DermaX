@@ -11,6 +11,7 @@ import com.example.dermax.R
 import com.example.dermax.auth.GoogleSignInHelper
 import com.example.dermax.auth.SessionManager
 import com.example.dermax.data.AppDatabase
+import com.example.dermax.data.Money
 import com.example.dermax.databinding.FragmentSettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
@@ -99,6 +100,7 @@ class SettingsFragment : Fragment() {
             val locationText = if (user.location.isNotBlank()) user.location else "Location not added"
             val ageText = if (user.age > 0) "Age ${user.age}" else "Age not added"
             binding.tvLocationAge.text = "$locationText • $ageText"
+            binding.tvBudgetValue.text = Money.perMonth(user.budgetAmount)   // saved budget, in Rs
         }
     }
 

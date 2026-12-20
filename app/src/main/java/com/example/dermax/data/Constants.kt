@@ -13,12 +13,14 @@ object Db {
     const val OWNED = "OWNED"              // My Products screen
     const val RECOMMENDED = "RECOMMENDED"  // "Recommended additions" on the Routine screen
     const val SCANNED = "SCANNED"          // Product Scan screen
+    const val PLANNED = "PLANNED"          // Chosen on the Recommend screen, not bought yet
 
     // Products.source
     const val SRC_CAMERA = "CAMERA"
     const val SRC_GALLERY = "GALLERY"
     const val SRC_MANUAL = "MANUAL"
     const val SRC_SCAN = "SCAN"
+    const val SRC_CATALOG = "CATALOG"      // picked from the recommended products list
 
     // Products.verdict (Keep / Reconsider on the Routine screen)
     const val KEEP = "KEEP"

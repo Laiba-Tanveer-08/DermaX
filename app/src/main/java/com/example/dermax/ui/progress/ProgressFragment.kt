@@ -12,22 +12,26 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.widget.TooltipCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
 import com.example.dermax.ai.ProgressCalculator
 import com.example.dermax.ai.ProgressCalculator.Range
+import com.example.dermax.ai.RoutineSchedule
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.data.entity.SkinScan
+import com.example.dermax.data.repository.RoutineBuilder
 import com.example.dermax.databinding.FragmentProgressBinding
+import com.example.dermax.ui.common.tip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.time.LocalDate
+import java.time.LocalTime
 import java.util.Locale
 import kotlin.math.max
 
@@ -43,7 +47,9 @@ class ProgressFragment : Fragment() {
         val scans: List<SkinScan>,          // oldest first
         val comparison: ProgressCalculator.Comparison?,
         val beforePhoto: Bitmap?,
-        val afterPhoto: Bitmap?
+        val afterPhoto: Bitmap?,
+        val rangeNote: String?,             // why this filter may look like another one
+        val adherence: RoutineSchedule.Adherence?
     )
 
     override fun onCreateView(
@@ -59,7 +65,8 @@ class ProgressFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
         binding.btnAction.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
-        binding.btnRescan.setOnClickListener { findNavController().navigate(R.id.rescanFragment) }
+        // "Run scheduled rescan" goes straight to the real face scan
+        binding.btnRescan.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
 
         // Time filters: tapping one reloads the screen for that period.
         val filters = mapOf(
@@ -76,15 +83,37 @@ class ProgressFragment : Fragment() {
         }
         binding.filter30.isSelected = true
 
-        // Tooltips (long-press to see them)
-        TooltipCompat.setTooltipText(binding.btnAction, "Take a new face scan")
-        TooltipCompat.setTooltipText(binding.btnBack, "Go back")
-        TooltipCompat.setTooltipText(binding.filter30, "Show scans from the last 30 days")
-        TooltipCompat.setTooltipText(binding.filter90, "Show scans from the last 3 months")
-        TooltipCompat.setTooltipText(binding.filterAll, "Show every saved scan")
+        // Clear the design-time sample texts from the layout until the real data is loaded
+        binding.tvComparisonDates.text = "Loading…"
+        binding.tvComparisonBadge.text = "—"
+        binding.tvBeforeDate.text = "—"
+        binding.tvAfterDate.text = "—"
+        binding.tvBeforeStats.text = ""
+        binding.tvAfterStats.text = ""
+        binding.tvTrendBadge.text = "—"
+        binding.tvTrendSubtitle.text = "Loading…"
+        binding.tvAdherence.text = "Routine adherence —"
+        binding.tvSummary.text = ""
 
-        // Routine adherence is not calculated yet, so hide the old sample number.
-        binding.tvAdherence.visibility = View.GONE
+        // Tooltips (long-press to see them)
+        binding.btnAction.tip("Take a new face scan")
+        binding.btnBack.tip("Go back")
+        binding.filter30.tip("Show scans from the last 30 days")
+        binding.filter90.tip("Show scans from the last 3 months")
+        binding.filterAll.tip("Show every saved scan")
+        binding.tvPeriod.tip("The dates and number of scans in the selected time filter")
+        binding.tvComparisonDates.tip("Your first scan in this period compared with your latest scan")
+        binding.tvComparisonBadge.tip("Change in overall skin health between the first and the latest scan. Health is 100 minus the average of acne, redness and dark-spot levels")
+        binding.imgBefore.tip("Photo of your first scan in this period")
+        binding.imgAfter.tip("Photo of your latest scan")
+        binding.tvBeforeStats.tip("Skin health and visible spots of the first scan. Higher health is better, lower spots is better")
+        binding.tvAfterStats.tip("Skin health and visible spots of the latest scan")
+        binding.tvTrendBadge.tip("Overall direction: Improving, Stable or Needs attention, based on skin health change")
+        binding.tvTrendSubtitle.tip("The chart shows one pair of bars per scan (or per week / month when you have many scans). Long-press a pair of bars for its numbers")
+        binding.layoutBars.tip("Teal bar = skin health (higher is better). Coral bar = visible spots (lower is better)")
+        binding.tvAdherence.tip("How many planned routine steps you ticked in this period")
+        binding.tvSummary.tip("A plain summary of your scans and routine for this period. Not medical advice")
+        binding.btnRescan.tip("Take your next scan to add a new point to this progress")
 
         loadProgress()
     }
@@ -100,18 +129,37 @@ class ProgressFragment : Fragment() {
                 val db = AppDatabase.getInstance(appContext)
                 val user = db.userDao().getCurrent()
                 if (user == null) {
-                    ProgressData(emptyList(), null, null, null)
+                    ProgressData(emptyList(), null, null, null, null, null)
                 } else {
                     val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                    val scans = ProgressCalculator.filter(
-                        db.skinScanDao().getForUser(user.id), today, selectedRange
-                    )
+                    // Real scans only: the demo rows (sample photo, 78% / 86%) are not part of the user's progress
+                    val allScans = db.skinScanDao().getRealForUser(user.id)
+                    val scans = ProgressCalculator.filter(allScans, today, selectedRange)
                     val comparison = ProgressCalculator.compare(scans)
+
+                    // Routine adherence for the same period, from the saved daily ticks
+                    val todayDate = LocalDate.now()
+                    val routineStart = listOfNotNull(
+                        runCatching { LocalDate.parse(user.routineStartDate) }.getOrNull(),
+                        RoutineBuilder.trackingStart(appContext, user.id)
+                    ).maxByOrNull { it.toEpochDay() }
+                    val from = selectedRange.days?.let { todayDate.minusDays(it.toLong()) }
+                        ?: routineStart ?: todayDate
+                    val adherence = RoutineSchedule.adherence(
+                        routines = db.routineDao().getAllForUser(user.id),
+                        logs = db.routineLogDao().getCompletedBetween(user.id, from.toString(), todayDate.toString()),
+                        from = from, to = todayDate, today = todayDate,
+                        nowMinutes = LocalTime.now().let { it.hour * 60 + it.minute },
+                        routineStart = routineStart
+                    )
+
                     ProgressData(
                         scans,
                         comparison,
                         comparison?.before?.imagePath?.let { loadThumbnail(it) },
-                        (comparison?.after ?: scans.lastOrNull())?.imagePath?.let { loadThumbnail(it) }
+                        (comparison?.after ?: scans.lastOrNull())?.imagePath?.let { loadThumbnail(it) },
+                        ProgressCalculator.rangeNote(allScans, today, selectedRange),
+                        adherence
                     )
                 }
             }
@@ -143,18 +191,39 @@ class ProgressFragment : Fragment() {
         showPhoto(binding.imgBefore, data.beforePhoto)
         showPhoto(binding.imgAfter, data.afterPhoto)
 
-        // Trend chart: one pair of bars (hydration, visible spots) per scan
+        // Which period is on screen, and why it may look like another filter
+        binding.tvPeriod.text = ProgressCalculator.periodLine(scans)
+            ?: "No scans in ${rangeName(range)}"
+        binding.tvRangeNote.text = data.rangeNote.orEmpty()
+        binding.tvRangeNote.visibility = if (data.rangeNote == null) View.GONE else View.VISIBLE
+
+        // Trend chart: one pair of bars (skin health, visible spots) per scan, or per week / month
         binding.tvTrendBadge.text = comparison?.trend?.label ?: "No trend yet"
         binding.tvTrendSubtitle.text = when (scans.size) {
-            0 -> "Hydration and visible spots per scan"
-            1 -> "Hydration and visible spots, 1 scan"
-            else -> "Hydration and visible spots across ${scans.size} scans"
+            0 -> "Skin health and visible spots per scan"
+            1 -> "Skin health and visible spots, 1 scan"
+            else -> "Skin health and visible spots across ${scans.size} scans"
         }
         binding.layoutBars.removeAllViews()
-        ProgressCalculator.barScans(scans).forEach { addBarColumn(it) }
+        ProgressCalculator.columns(scans, range).forEach { addBarColumn(it) }
 
-        // Summary text
-        binding.tvSummary.text = ProgressCalculator.summaryText(scans, comparison)
+        // Routine adherence (from the daily ticks) + summary text
+        val adherence = data.adherence
+        val percent = adherence?.percent
+        binding.tvAdherence.visibility = View.VISIBLE
+        binding.tvAdherence.text = if (percent == null) "Routine: no steps due yet" else "Routine adherence $percent%"
+        val adherenceLine = if (adherence == null || percent == null) {
+            "Tick your steps on Home or the Weekly Plan to track how well you follow your routine."
+        } else {
+            "You completed ${adherence.done} of ${adherence.planned} planned routine steps in ${rangeName(range)}."
+        }
+        binding.tvSummary.text = ProgressCalculator.summaryText(scans, comparison) + "\n\n" + adherenceLine
+    }
+
+    private fun rangeName(range: Range) = when (range) {
+        Range.LAST_30 -> "the last 30 days"
+        Range.LAST_90 -> "the last 3 months"
+        Range.ALL -> "all time"
     }
 
     private fun showPhoto(imageView: ImageView, bitmap: Bitmap?) {
@@ -165,7 +234,7 @@ class ProgressFragment : Fragment() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     // One column = two bars (teal = hydration, coral = visible spots) and a date under them.
-    private fun addBarColumn(scan: SkinScan) {
+    private fun addBarColumn(column: ProgressCalculator.BarColumn) {
         val context = requireContext()
 
         fun bar(percent: Int, backgroundRes: Int) = View(context).apply {
@@ -179,22 +248,25 @@ class ProgressFragment : Fragment() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.BOTTOM
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(100))
-            addView(bar(scan.hydration, R.drawable.bg_dx_bar_teal))
-            addView(bar(scan.pigmentation, R.drawable.bg_dx_bar_coral))
+            addView(bar(column.health, R.drawable.bg_dx_bar_teal))
+            addView(bar(column.spots, R.drawable.bg_dx_bar_coral))
         }
         val label = TextView(context).apply {
             setTextAppearance(R.style.Text_DermaX_Label)
-            text = ProgressCalculator.shortDate(scan.date)
+            text = column.label
             setPadding(0, dp(6), 0, 0)
+            gravity = Gravity.CENTER
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
         }
-        val column = LinearLayout(context).apply {
+        val columnView = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             addView(bars)
             addView(label)
         }
-        binding.layoutBars.addView(column)
+        if (column.detail.isNotBlank()) columnView.tip(column.detail)
+        binding.layoutBars.addView(columnView)
     }
 
     // Loads a small copy of a saved scan photo, turned upright using its EXIF tag.

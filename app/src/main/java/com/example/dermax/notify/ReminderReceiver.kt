@@ -1,0 +1,108 @@
+package com.example.dermax.notify
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import com.example.dermax.MainActivity
+import com.example.dermax.R
+import com.example.dermax.data.AppDatabase
+import com.example.dermax.data.repository.RoutineTracker
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+/**
+ * Fires when a reminder alarm goes off: shows "Time for your morning routine" (unless every step
+ * of that period is already ticked today) and sets the alarm for the next day.
+ */
+class ReminderReceiver : BroadcastReceiver() {
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != ReminderScheduler.ACTION_REMIND) return
+        val reminderId = intent.getLongExtra(ReminderScheduler.EXTRA_REMINDER_ID, -1L)
+        if (reminderId < 0) return
+
+        val appContext = context.applicationContext
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val db = AppDatabase.getInstance(appContext)
+                val reminder = db.reminderDao().let { dao ->
+                    val user = db.userDao().getCurrent()
+                    user?.let { dao.getForUser(it.id).firstOrNull { r -> r.id == reminderId } }
+                }
+                if (reminder != null && reminder.enabled) {
+                    ReminderScheduler.schedule(appContext, reminder)   // tomorrow's alarm first
+                    val steps = RoutineTracker.remainingToday(appContext, ReminderScheduler.typeOf(reminder))
+                    if (steps.isNotEmpty()) {
+                        show(appContext, reminder.id.toInt(), reminder.message,
+                            "${steps.size} step${if (steps.size == 1) "" else "s"} to do: " +
+                                    steps.joinToString(", ") { it.category.ifBlank { it.productName } })
+                    }
+                }
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+
+    private fun show(context: Context, id: Int, title: String, text: String) {
+        val allowed = Build.VERSION.SDK_INT < 33 ||
+                ContextCompat.checkSelfPermission(context, ReminderScheduler.NOTIFICATION_PERMISSION) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!allowed || !NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(CHANNEL_ID, "Routine reminders", NotificationManager.IMPORTANCE_DEFAULT)
+            channel.description = "Daily reminders for your morning and night skincare routine"
+            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+        val open = PendingIntent.getActivity(
+            context, id, Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_bell)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify(NOTIFICATION_BASE + id, notification)
+        } catch (e: SecurityException) {
+            // The permission was taken away a moment ago: nothing to show.
+        }
+    }
+
+    companion object {
+        private const val CHANNEL_ID = "routine_reminders"
+        private const val NOTIFICATION_BASE = 4200
+    }
+}
+
+/** Alarms are forgotten when the phone restarts, the app is updated or the clock changes: set them again. */
+class ReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val appContext = context.applicationContext
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                ReminderScheduler.rescheduleAll(appContext)
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+}

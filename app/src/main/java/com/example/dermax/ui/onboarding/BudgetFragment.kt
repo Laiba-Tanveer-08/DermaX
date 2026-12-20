@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
 import com.example.dermax.auth.SessionManager
 import com.example.dermax.data.AppDatabase
+import com.example.dermax.data.Money
 import com.example.dermax.databinding.FragmentBudgetBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,13 +46,13 @@ class BudgetFragment : Fragment() {
         }
 
         val tiers = mapOf(
-            binding.tierEssential to 25f,
-            binding.tierBalanced to 45f,
-            binding.tierClinical to 100f
+            binding.tierEssential to Money.TIER_ESSENTIAL,
+            binding.tierBalanced to Money.TIER_BALANCED,
+            binding.tierClinical to Money.TIER_CLINICAL
         )
 
         fun showBudget(value: Float) {
-            binding.tvBudget.text = "$" + value.toInt()
+            binding.tvBudget.text = Money.rs(value)
             tiers.forEach { (tier, amount) ->
                 tier.isSelected = amount == value
             }
@@ -135,7 +136,7 @@ class BudgetFragment : Fragment() {
                     if (currentUser != null) {
                         userDao.update(
                             currentUser.copy(
-                                budget = "$${amount.toInt()}/mo",
+                                budget = Money.perMonth(amount),
                                 budgetAmount = amount,
                                 productPreference = preference
                             )

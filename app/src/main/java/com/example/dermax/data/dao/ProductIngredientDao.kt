@@ -41,7 +41,7 @@ interface ProductIngredientDao {
                 "FROM ProductIngredients pi " +
                 "INNER JOIN Ingredients i ON i.id = pi.ingredientId " +
                 "INNER JOIN Products p ON p.id = pi.productId " +
-                "WHERE p.userId = :userId AND p.status != 'RECOMMENDED' " +
+                "WHERE p.userId = :userId AND p.status NOT IN ('RECOMMENDED', 'PLANNED') " +
                 "ORDER BY pi.productId, pi.position"
     )
     suspend fun getRowsForUser(userId: Long): List<ProductIngredientRow>
@@ -51,7 +51,7 @@ interface ProductIngredientDao {
         "SELECT p.* FROM Products p " +
                 "INNER JOIN ProductIngredients pi ON pi.productId = p.id " +
                 "WHERE pi.ingredientId = :ingredientId AND p.userId = :userId " +
-                "AND p.status != 'RECOMMENDED' ORDER BY p.name"
+                "AND p.status NOT IN ('RECOMMENDED', 'PLANNED') ORDER BY p.name"
     )
     suspend fun getProductsWithIngredient(userId: Long, ingredientId: Long): List<Product>
 
@@ -61,7 +61,7 @@ interface ProductIngredientDao {
                 "INNER JOIN ProductIngredients pi ON pi.productId = p.id " +
                 "INNER JOIN Ingredients i ON i.id = pi.ingredientId " +
                 "WHERE i.normalizedName = :key AND p.userId = :userId " +
-                "AND p.status != 'RECOMMENDED' ORDER BY p.name"
+                "AND p.status NOT IN ('RECOMMENDED', 'PLANNED') ORDER BY p.name"
     )
     suspend fun getProductsWithIngredientKey(userId: Long, key: String): List<Product>
 

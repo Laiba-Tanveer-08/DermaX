@@ -61,12 +61,14 @@
                 android:layout_marginEnd="10dp"
                 android:orientation="vertical">
                 <TextView
+                    android:id="@+id/tv_tailored_line"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Subtitle"
-                    android:text="@string/dx_tailored_for_dark_spots_blackheads"
+                    android:text="Tailored for your skin"
                     android:textSize="13sp" />
                 <TextView
+                    android:id="@+id/tv_budget_line"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Caption"

@@ -39,7 +39,7 @@ import com.example.dermax.data.entity.ProductIngredient
         Reminder::class,
         ProductIngredient::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -99,7 +99,8 @@ abstract class AppDatabase : RoomDatabase() {
                         MIGRATION_1_2,
                         Migrations.MIGRATION_2_3,
                         Migrations.MIGRATION_3_4,
-                        Migrations.MIGRATION_4_5
+                        Migrations.MIGRATION_4_5,
+                        Migrations.MIGRATION_5_6
                     )
                     .addCallback(object : Callback() {
 
