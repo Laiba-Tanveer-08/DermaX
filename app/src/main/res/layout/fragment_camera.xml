@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dx_screen"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="16dp">
+
+    <!-- Top bar: always visible, so the user is never trapped -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            style="@style/Widget.DermaX.RoundIcon"
+            android:src="@drawable/ic_dx_arrow_back"
+            android:contentDescription="@string/dx_back" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/Text.DermaX.Title"
+            android:gravity="center"
+            android:text="@string/cam_title" />
+        <ImageButton
+            android:id="@+id/btn_flip"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            style="@style/Widget.DermaX.RoundIcon"
+            android:src="@drawable/ic_dx_cameraswitch"
+            android:contentDescription="@string/cam_flip" />
+    </LinearLayout>
+
+    <!-- Live preview -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="14dp"
+        app:cardBackgroundColor="#1A2225"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:implementationMode="compatible"
+                app:scaleType="fillCenter" />
+
+            <View
+                android:id="@+id/face_guide"
+                android:layout_width="210dp"
+                android:layout_height="280dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_camera_face_guide" />
+
+            <TextView
+                android:id="@+id/tv_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="14dp"
+                style="@style/Text.DermaX.Label"
+                android:background="@drawable/bg_camera_hint_pill"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="@string/cam_hint_fit_face"
+                android:textColor="@color/dx_white" />
+
+            <!-- Shown only while camera permission is missing -->
+            <LinearLayout
+                android:id="@+id/layout_permission"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_dx_screen"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Title"
+                    android:text="@string/cam_permission_title" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/Text.DermaX.Caption"
+                    android:gravity="center"
+                    android:text="@string/cam_permission_body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_allow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    style="@style/Widget.DermaX.Button.Coral"
+                    android:text="@string/cam_allow" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    style="@style/Widget.DermaX.Button.Mint"
+                    android:text="@string/cam_open_settings"
+                    android:visibility="gone" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_go_back"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    style="@style/Widget.DermaX.Button.White"
+                    android:text="@string/cam_go_back" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Shutter -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+        <FrameLayout
+            android:id="@+id/btn_shutter"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/bg_camera_shutter_outer"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/cam_shutter">
+            <View
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_camera_shutter_inner"
+                android:duplicateParentState="true" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/tv_shutter_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            style="@style/Text.DermaX.Caption"
+            android:text="@string/cam_tap_to_capture" />
+    </LinearLayout>
+</LinearLayout>

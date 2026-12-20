@@ -1,4 +1,3 @@
-
 package com.example.dermax
 
 import android.graphics.Color
@@ -12,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
+import com.example.dermax.auth.SessionManager
 import com.example.dermax.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         applySystemBarPadding()
-        setupBottomBar()
+        setupBottomBar(savedInstanceState)
     }
 
     private fun applySystemBarPadding() {
@@ -60,12 +60,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupBottomBar() {
+    private fun setupBottomBar(savedInstanceState: Bundle?) {
 
         val navHost = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
 
         val navController = navHost.navController
+
+        // Open on the right screen: Welcome (not signed in), setup (signed in, setup not finished)
+        // or Home (signed in, setup finished). Only on a fresh start, not after a screen rotation.
+        if (savedInstanceState == null) {
+            val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+            graph.setStartDestination(SessionManager.startDestination(this))
+            navController.graph = graph
+        }
 
         // Bottom navigation buttons and their destinations
         val tabs = mapOf<View, Int>(
@@ -100,11 +108,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Hide bottom navigation during onboarding and assistant screens
+        // Hide bottom navigation during onboarding, camera and assistant screens
         val fullScreenDestinations = setOf(
             R.id.welcomeFragment,
             R.id.profileSetupFragment,
             R.id.budgetFragment,
+            R.id.cameraFragment,
             R.id.assistantFragment
         )
 

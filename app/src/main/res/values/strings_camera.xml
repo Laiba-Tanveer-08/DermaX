@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the in-app camera screen (kept in their own file to avoid merge conflicts) -->
+<resources>
+    <string name="cam_title">Take a Scan</string>
+    <string name="cam_hint_fit_face">Fit your face inside the oval</string>
+    <string name="cam_tap_to_capture">Tap to capture</string>
+    <string name="cam_tip_back">Close the camera and go back</string>
+    <string name="cam_tip_flip">Switch between front and back camera</string>
+    <string name="cam_tip_shutter">Take the photo</string>
+    <string name="cam_flip">Switch camera</string>
+    <string name="cam_shutter">Capture photo</string>
+    <string name="cam_permission_title">Camera access needed</string>
+    <string name="cam_permission_body">DermaX needs the camera to take a photo of your face for the skin scan. The photo stays on your phone.</string>
+    <string name="cam_allow">Allow camera</string>
+    <string name="cam_open_settings">Open app settings</string>
+    <string name="cam_go_back">Go back</string>
+    <string name="cam_error_start">Could not start the camera</string>
+    <string name="cam_error_capture">Could not take the photo. Please try again.</string>
+</resources>

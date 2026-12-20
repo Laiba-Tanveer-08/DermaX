@@ -43,7 +43,16 @@
         <action
             android:id="@+id/action_scan_to_result"
             app:destination="@id/scanResultFragment" />
+        <action
+            android:id="@+id/action_scan_to_camera"
+            app:destination="@id/cameraFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.example.dermax.ui.scan.CameraFragment"
+        android:label="Camera"
+        tools:layout="@layout/fragment_camera" />
 
     <fragment
         android:id="@+id/scanResultFragment"

@@ -1,38 +1,41 @@
 package com.example.dermax.ui.scan
 
-import android.content.ActivityNotFoundException
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.FileProvider
+import androidx.appcompat.widget.TooltipCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
+import com.example.dermax.ai.SkinAnalyzer
+import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentScanBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class ScanFragment : Fragment() {
     private var _binding: FragmentScanBinding? = null
     private val binding get() = _binding!!
 
-    private val handler = Handler(Looper.getMainLooper())
-    private var photoUri: Uri? = null
-
-    // Runs after the camera app closes. "saved" is false if the user cancelled.
-    private val takePhoto =
-        registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-            if (saved) photoUri?.let { showPhoto(it) }
-        }
+    private val analyzer = SkinAnalyzer()
+    private var analysisJob: Job? = null
 
     // Runs after the user picks an image. "uri" is null if the user cancelled.
     private val pickPhoto =
@@ -40,16 +43,9 @@ class ScanFragment : Fragment() {
             uri?.let { showPhoto(it) }
         }
 
+    // Opens our own camera screen (it has a back button and tooltips).
     private fun openCamera() {
-        val context = requireContext()
-        val file = File(context.cacheDir, "face_scan.jpg")
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        photoUri = uri
-        try {
-            takePhoto.launch(uri)
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(context, "No camera app found", Toast.LENGTH_SHORT).show()
-        }
+        findNavController().navigate(R.id.action_scan_to_camera)
     }
 
     private fun showPhoto(uri: Uri) {
@@ -59,7 +55,7 @@ class ScanFragment : Fragment() {
             return
         }
         binding.imgPreview.setImageBitmap(bitmap)
-        startDemoAnalysis()
+        startAnalysis(uri)
     }
 
     // Loads a smaller copy of the photo so large pictures do not crash the app.
@@ -76,18 +72,50 @@ class ScanFragment : Fragment() {
         }
     }
 
-    // Demo only: waits, then opens the sample result. Camera and AI come later.
-    private val openResult = Runnable {
-        findNavController().navigate(R.id.action_scan_to_result)
-    }
+    // Copies the photo into the app's own storage so it is still there later (Progress screen).
+    private fun copyPhoto(context: Context, uri: Uri): String? = runCatching {
+        val folder = File(context.filesDir, "scans").apply { mkdirs() }
+        val file = File(folder, "scan_${System.currentTimeMillis()}.jpg")
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            file.outputStream().use { output -> input.copyTo(output) }
+        }
+        file.absolutePath
+    }.getOrNull()
 
-    private fun startDemoAnalysis() {
+    // Analyzes the photo (sample analysis), saves the scan, then opens the result.
+    private fun startAnalysis(uri: Uri) {
         showAnalyzing(true)
-        handler.postDelayed(openResult, 2500L)
+        val appContext = requireContext().applicationContext
+
+        analysisJob = viewLifecycleOwner.lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                val db = AppDatabase.getInstance(appContext)
+                val user = db.userDao().getCurrent() ?: return@withContext false
+                val scanDao = db.skinScanDao()
+
+                val previous = scanDao.getLatest(user.id)
+                val imagePath = copyPhoto(appContext, uri)
+                val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+                val scan = analyzer.analyze(user, previous, imagePath, today, System.currentTimeMillis())
+                scanDao.insert(scan)
+                true
+            }
+
+            delay(1500L) // short pause so the "analyzing" animation is visible
+            if (_binding == null) return@launch
+
+            if (saved) {
+                findNavController().navigate(R.id.action_scan_to_result)
+            } else {
+                Toast.makeText(appContext, "Please set up your profile first", Toast.LENGTH_SHORT).show()
+                showAnalyzing(false)
+            }
+        }
     }
 
     private fun showAnalyzing(analyzing: Boolean) {
-        handler.removeCallbacks(openResult)
+        if (!analyzing) analysisJob?.cancel()
         binding.layoutAnalyzing.visibility = if (analyzing) View.VISIBLE else View.GONE
         binding.layoutActions.visibility = if (analyzing) View.GONE else View.VISIBLE
     }
@@ -105,14 +133,26 @@ class ScanFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
 
+        // The camera screen sends the photo back through the navigation back stack.
+        val savedState = findNavController().currentBackStackEntry?.savedStateHandle
+        savedState?.getLiveData<String>(CameraFragment.RESULT_PHOTO_URI)
+            ?.observe(viewLifecycleOwner) { uriString ->
+                savedState.remove<String>(CameraFragment.RESULT_PHOTO_URI)
+                if (uriString != null) showPhoto(Uri.parse(uriString))
+            }
+
         binding.btnAction.setOnClickListener { showAnalyzing(false) }
         binding.btnCapture.setOnClickListener { openCamera() }
         binding.btnUpload.setOnClickListener { pickPhoto.launch("image/*") }
+
+        // Tooltips (long-press to see them)
+        TooltipCompat.setTooltipText(binding.btnCapture, "Take a photo of your face in good, even light")
+        TooltipCompat.setTooltipText(binding.btnUpload, "Pick an existing face photo from your gallery")
+        TooltipCompat.setTooltipText(binding.btnAction, "Cancel the analysis and go back")
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        handler.removeCallbacks(openResult)
         _binding = null
     }
 }

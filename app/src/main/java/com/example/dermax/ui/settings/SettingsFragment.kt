@@ -8,6 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
+import com.example.dermax.auth.GoogleSignInHelper
+import com.example.dermax.auth.SessionManager
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentSettingsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -36,11 +38,8 @@ class SettingsFragment : Fragment() {
             findNavController().navigateUp()
         }
 
-        binding.btnAction.setOnClickListener {
-            findNavController().navigate(R.id.profileSetupFragment)
-        }
-
-        binding.btnEditProfile.setOnClickListener {
+        // Both "edit" buttons open the profile screen in edit mode.
+        val openEditProfile = View.OnClickListener {
             val bundle = Bundle().apply {
                 putBoolean("editMode", true)
             }
@@ -50,6 +49,8 @@ class SettingsFragment : Fragment() {
                 bundle
             )
         }
+        binding.btnAction.setOnClickListener(openEditProfile)
+        binding.btnEditProfile.setOnClickListener(openEditProfile)
 
         binding.rowWeekly.setOnClickListener {
             findNavController().navigate(R.id.weeklyPlanFragment)
@@ -69,6 +70,13 @@ class SettingsFragment : Fragment() {
                 .setMessage("You can sign in again at any time.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Log Out") { _, _ ->
+                    val appContext = requireContext().applicationContext
+                    SessionManager.signOut(appContext)
+                    // Make Google forget the account (runs in the activity so it is not cancelled
+                    // when this screen closes).
+                    requireActivity().lifecycleScope.launch {
+                        GoogleSignInHelper().signOut(appContext)
+                    }
                     findNavController().navigate(R.id.action_logout)
                 }
                 .show()

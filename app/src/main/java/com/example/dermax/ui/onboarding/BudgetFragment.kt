@@ -6,8 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
+import com.example.dermax.auth.SessionManager
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentBudgetBinding
 import kotlinx.coroutines.Dispatchers
@@ -37,12 +39,9 @@ class BudgetFragment : Fragment() {
             findNavController().navigateUp()
         }
 
-        binding.btnSkip.setOnClickListener {
-            saveBudgetAndContinue(R.id.homeFragment)
-        }
-
+        // Last setup screen: save the budget, then go to Home (the face scan starts from Home).
         binding.btnStartScan.setOnClickListener {
-            saveBudgetAndContinue(R.id.scanFragment)
+            saveBudgetAndContinue(R.id.homeFragment)
         }
 
         val tiers = mapOf(
@@ -144,8 +143,16 @@ class BudgetFragment : Fragment() {
                     }
                 }
 
+                // The two setup screens are finished for this account.
+                SessionManager.markOnboardingDone(appContext)
+
                 if (_binding != null) {
-                    findNavController().navigate(destinationId)
+                    // Remove the setup screens from the back stack so Back cannot return to them.
+                    findNavController().navigate(
+                        destinationId,
+                        null,
+                        NavOptions.Builder().setPopUpTo(R.id.profileSetupFragment, true).build()
+                    )
                 }
             } catch (exception: Exception) {
                 if (_binding != null) {
