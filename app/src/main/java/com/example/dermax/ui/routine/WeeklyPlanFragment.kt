@@ -64,6 +64,7 @@ class WeeklyPlanFragment : Fragment() {
             pendingType = null
             if (granted) {
                 saveReminder(type) { it.copy(enabled = true) }
+                askExactAlarmAccess()   // same prompt as the normal path: otherwise the alarm can arrive late
             } else {
                 showReminders()   // puts the switch back to off
                 showNotificationsOffDialog()

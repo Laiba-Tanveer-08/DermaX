@@ -16,7 +16,11 @@ import com.example.dermax.ai.AssistantChat
 import com.example.dermax.ai.LlmService
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentAssistantBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 class AssistantFragment : Fragment() {
     private var _binding: FragmentAssistantBinding? = null
@@ -81,6 +85,31 @@ class AssistantFragment : Fragment() {
     }
 
     // Shows the earlier conversation when the screen opens.
+    private fun showGreeting() {
+        val appContext = requireContext().applicationContext
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val user = withContext(Dispatchers.IO) {
+                AppDatabase.getInstance(appContext).userDao().getCurrent()
+            }
+            if (_binding == null) return@launch
+
+            val first = user?.name?.trim()?.split(" ")?.firstOrNull().orEmpty()
+            val hello = if (first.isEmpty()) "Hi!" else "Hi $first!"
+
+            val start = user?.routineStartDate
+                ?.takeIf { it.isNotBlank() }
+                ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            val day = start?.let { ChronoUnit.DAYS.between(it, LocalDate.now()) + 1 }
+
+            binding.tvGreeting.text = if (day != null && day >= 1) {
+                "$hello It\u2019s day $day of your routine. How is your skin feeling?"
+            } else {
+                "$hello How is your skin feeling today? Ask me anything about your routine or products."
+            }
+        }
+    }
+
     private fun showHistory() {
         viewLifecycleOwner.lifecycleScope.launch {
             val old = chat.loadHistory()
@@ -118,6 +147,7 @@ class AssistantFragment : Fragment() {
         binding.replyTingling.setOnClickListener { send(binding.replyTingling.text.toString()) }
         binding.btnSend.setOnClickListener { send(binding.etMessage.text.toString()) }
 
+        showGreeting()
         showHistory()
     }
 

@@ -3,15 +3,18 @@ package com.example.dermax.ui.progress
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
+import android.graphics.Typeface
 import android.media.ExifInterface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -24,6 +27,7 @@ import com.example.dermax.data.entity.SkinScan
 import com.example.dermax.data.repository.RoutineBuilder
 import com.example.dermax.databinding.FragmentProgressBinding
 import com.example.dermax.ui.common.tip
+import com.example.dermax.ui.scan.ScanDeleteDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -49,7 +53,8 @@ class ProgressFragment : Fragment() {
         val beforePhoto: Bitmap?,
         val afterPhoto: Bitmap?,
         val rangeNote: String?,             // why this filter may look like another one
-        val adherence: RoutineSchedule.Adherence?
+        val adherence: RoutineSchedule.Adherence?,
+        val history: List<SkinScan> = emptyList()   // EVERY real scan, newest first (not only the selected period)
     )
 
     override fun onCreateView(
@@ -159,7 +164,8 @@ class ProgressFragment : Fragment() {
                         comparison?.before?.imagePath?.let { loadThumbnail(it) },
                         (comparison?.after ?: scans.lastOrNull())?.imagePath?.let { loadThumbnail(it) },
                         ProgressCalculator.rangeNote(allScans, today, selectedRange),
-                        adherence
+                        adherence,
+                        allScans
                     )
                 }
             }
@@ -218,6 +224,83 @@ class ProgressFragment : Fragment() {
             "You completed ${adherence.done} of ${adherence.planned} planned routine steps in ${rangeName(range)}."
         }
         binding.tvSummary.text = ProgressCalculator.summaryText(scans, comparison) + "\n\n" + adherenceLine
+
+        showHistory(data.history)
+    }
+
+    // ---- Scan history: one row per saved scan, with a bin button ----
+
+    private fun showHistory(scans: List<SkinScan>) {
+        binding.layoutHistory.removeAllViews()
+        binding.cardHistory.visibility = if (scans.isEmpty()) View.GONE else View.VISIBLE
+        scans.forEach { addHistoryRow(it) }
+    }
+
+    private fun addHistoryRow(scan: SkinScan) {
+        val context = requireContext()
+        val whenText = ScanDeleteDialog.whenText(scan)
+
+        val photo = ImageView(context).apply {
+            setImageResource(R.drawable.ill_scan_face)   // placeholder; also what stays if the photo file is missing
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            layoutParams = LinearLayout.LayoutParams(dp(56), dp(56))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        val title = TextView(context).apply {
+            text = whenText
+            textSize = 14f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(ContextCompat.getColor(context, R.color.dx_text))
+        }
+        val subtitle = TextView(context).apply {
+            text = when (scan.imageSource) {
+                "CAMERA" -> "Camera photo"
+                "GALLERY" -> "Gallery photo"
+                else -> "Saved scan"
+            }
+            textSize = 12f
+            alpha = 0.7f
+            setTextColor(ContextCompat.getColor(context, R.color.dx_text))
+        }
+        val texts = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = dp(12)
+                marginEnd = dp(8)
+            }
+            addView(title)
+            addView(subtitle)
+        }
+        // Same bin button as My Products
+        val delete = ImageButton(context).apply {
+            setBackgroundResource(R.drawable.bg_dx_circle_peach)
+            setImageResource(R.drawable.ic_dx_delete)
+            contentDescription = "Delete skin analysis from $whenText"
+            layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+            setOnClickListener {
+                // After a delete, reload so the history, before/after photos, chart and summary all update
+                ScanDeleteDialog.show(this@ProgressFragment, scan) { loadProgress() }
+            }
+        }
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundResource(R.drawable.bg_dx_box_cream)
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(8) }
+            addView(photo)
+            addView(texts)
+            addView(delete)
+        }
+        binding.layoutHistory.addView(row)
+
+        // Read the small photo in the background; a missing file just keeps the placeholder
+        viewLifecycleOwner.lifecycleScope.launch {
+            val bitmap = withContext(Dispatchers.IO) { scan.imagePath?.let { loadThumbnail(it, 160) } }
+            if (_binding != null && bitmap != null) photo.setImageBitmap(bitmap)
+        }
     }
 
     private fun rangeName(range: Range) = when (range) {
@@ -270,11 +353,11 @@ class ProgressFragment : Fragment() {
     }
 
     // Loads a small copy of a saved scan photo, turned upright using its EXIF tag.
-    private fun loadThumbnail(path: String): Bitmap? = runCatching {
+    private fun loadThumbnail(path: String, maxSide: Int = 600): Bitmap? = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, bounds)
         val options = BitmapFactory.Options().apply {
-            inSampleSize = max(1, max(bounds.outWidth, bounds.outHeight) / 600)
+            inSampleSize = max(1, max(bounds.outWidth, bounds.outHeight) / maxSide)
         }
         val bitmap = BitmapFactory.decodeFile(path, options) ?: return@runCatching null
 

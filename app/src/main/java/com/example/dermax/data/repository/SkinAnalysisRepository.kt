@@ -9,6 +9,7 @@ import com.example.dermax.data.AppDatabase
 import com.example.dermax.data.entity.SkinScan
 import com.example.dermax.data.entity.User
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -51,9 +52,27 @@ class SkinAnalysisRepository(context: Context) {
 
     suspend fun history(userId: Long): List<SkinScan> = withContext(Dispatchers.IO) { db.skinScanDao().getRealForUser(userId) }
 
-    suspend fun deleteScan(scan: SkinScan) = withContext(Dispatchers.IO) {
-        db.skinScanDao().deleteById(scan.id)
-        ScanImageStore.deleteIfOwned(appContext, scan.imagePath)
+    /**
+     * Deletes ONE scan: its database row and its photo file. Nothing else (profile, products, routines and the
+     * other scans are untouched; no other table points to SkinScans, so there are no child rows to clean up).
+     *
+     * Order matters: the row goes first. If the file cannot be deleted afterwards the app still works and only a
+     * harmless file stays behind. A photo that is already missing is simply skipped (no crash).
+     * The work is NonCancellable so leaving the screen half way cannot leave a row without its photo.
+     *
+     * @return true if the scan existed and was deleted, false if it was already gone.
+     */
+    suspend fun deleteScan(scan: SkinScan): Boolean = withContext(NonCancellable + Dispatchers.IO) {
+        val dao = db.skinScanDao()
+        val saved = dao.getById(scan.id) ?: return@withContext false   // use what is really stored
+        dao.deleteById(saved.id)
+
+        val path = saved.imagePath
+        // Only delete the file if no other scan uses it, and only if it is one of OUR copies (ScanImageStore checks)
+        if (!path.isNullOrBlank() && dao.countOtherScansUsingImage(path, saved.id) == 0) {
+            ScanImageStore.deleteIfOwned(appContext, path)
+        }
+        true
     }
 
     fun parse(scan: SkinScan): SkinAnalysisResult? = SkinResultJson.fromJson(scan.metricsJson)

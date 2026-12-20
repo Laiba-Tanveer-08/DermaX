@@ -37,6 +37,9 @@ class ScanResultFragment : Fragment() {
     private var _binding: FragmentScanResultBinding? = null
     private val binding get() = _binding!!
 
+    // The scan currently on screen (needed by the delete button)
+    private var shownScan: SkinScan? = null
+
     /** One line in the measurements card. */
     private data class Row(val label: String, val level: String, val detail: String, val strong: Boolean)
 
@@ -91,6 +94,9 @@ class ScanResultFragment : Fragment() {
 
     private fun render(l: Loaded) {
         val s = l.scan
+        shownScan = s
+        // Demo scans are not the user's pictures, so they get no delete button
+        binding.btnDeleteScan.visibility = if (s.isSample) View.GONE else View.VISIBLE
 
         binding.tvTitle.text =
             if (s.isSample) "Sample Analysis" else getString(R.string.dx_ai_face_analysis)
@@ -267,6 +273,10 @@ class ScanResultFragment : Fragment() {
         binding.btnAction.setOnClickListener { findNavController().navigateUp() } // "rescan" = back to Scan
         // Step 5 -> step 6: save the chosen concern, then go to "My Products"
         binding.btnContinue.setOnClickListener { saveConcernAndContinue() }
+        // Delete this scan (asks first). When it is gone there is nothing left to show here, so go back.
+        binding.btnDeleteScan.setOnClickListener {
+            shownScan?.let { scan -> ScanDeleteDialog.show(this, scan) { findNavController().navigateUp() } }
+        }
         load()
     }
 
