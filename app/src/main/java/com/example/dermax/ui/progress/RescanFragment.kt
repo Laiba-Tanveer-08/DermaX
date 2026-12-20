@@ -31,8 +31,8 @@ class RescanFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
         binding.btnAction.setOnClickListener { findNavController().navigate(R.id.homeFragment) }
-        binding.btnCapture.setOnClickListener { toast("Camera will be added later") }
-        binding.btnUpload.setOnClickListener { toast("Upload will be added later") }
+        binding.btnCapture.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
+        binding.btnUpload.setOnClickListener { findNavController().navigate(R.id.scanFragment) }
         binding.btnSave.setOnClickListener { findNavController().navigate(R.id.routineFragment) }
     }
 

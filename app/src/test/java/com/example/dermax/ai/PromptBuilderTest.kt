@@ -14,7 +14,7 @@ class PromptBuilderTest {
     private val user = User(
         id = 1, name = "Secret Name", email = "private@mail.com", location = "Lahore",
         ageGroup = "18-24", skinType = "Combination",
-        concerns = "Acne,Dark spots", sensitivities = "Fragrance", budget = "\$45/mo"
+        concerns = "Acne,Dark spots", sensitivities = "Fragrance", budget = "Rs 10,000/mo"
     )
 
     private val latest = SkinScan(

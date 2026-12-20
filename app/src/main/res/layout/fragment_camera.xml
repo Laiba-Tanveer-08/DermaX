@@ -61,8 +61,8 @@
 
             <View
                 android:id="@+id/face_guide"
-                android:layout_width="210dp"
-                android:layout_height="280dp"
+                android:layout_width="240dp"
+                android:layout_height="310dp"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_camera_face_guide" />
 

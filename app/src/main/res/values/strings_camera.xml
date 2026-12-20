@@ -2,8 +2,8 @@
 <!-- Strings for the in-app camera screen (kept in their own file to avoid merge conflicts) -->
 <resources>
     <string name="cam_title">Take a Scan</string>
-    <string name="cam_hint_fit_face">Fit your face inside the oval</string>
-    <string name="cam_tap_to_capture">Tap to capture</string>
+    <string name="cam_hint_fit_face">Point your face at the camera</string>
+    <string name="cam_tap_to_capture">Captures automatically when ready, or tap</string>
     <string name="cam_tip_back">Close the camera and go back</string>
     <string name="cam_tip_flip">Switch between front and back camera</string>
     <string name="cam_tip_shutter">Take the photo</string>

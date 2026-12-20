@@ -2,6 +2,7 @@ package com.example.dermax.ui.scan
 
 import android.app.Application
 import android.net.Uri
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.dermax.ai.skin.SkinAnalysisEngine
@@ -10,6 +11,7 @@ import com.example.dermax.data.repository.SkinAnalysisRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -38,32 +40,38 @@ class SkinAnalysisViewModel(app: Application) : AndroidViewModel(app) {
         job?.cancel()
         _state.value = UiState.Analyzing
         job = viewModelScope.launch {
-            try {
-                val bitmap = withContext(Dispatchers.IO) { SkinImageLoader.load(getApplication<Application>(), uri) }
-                if (bitmap == null) {
-                    _state.value = UiState.Rejected("The photo could not be opened. Please try another photo.")
-                    return@launch
-                }
-                when (val outcome = engine.analyze(bitmap)) {
-                    is SkinAnalysisEngine.Outcome.Rejected -> {
-                        _state.value = UiState.Rejected(outcome.reason.message)
-                    }
-                    is SkinAnalysisEngine.Outcome.Success -> {
-                        val user = repository.currentUser()
-                        if (user == null) {
-                            _state.value = UiState.Rejected("No profile was found. Please create your profile first.")
-                        } else {
-                            val id = repository.saveScan(user, bitmap, source, outcome.result)
-                            _state.value = UiState.Saved(id)
-                        }
-                    }
-                }
-                bitmap.recycle()
+            val started = SystemClock.elapsedRealtime()
+            val outcome: UiState = try {
+                compute(uri, source)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = UiState.Rejected("Something went wrong while analysing the photo. Please try again.")
+                UiState.Rejected("Something went wrong while analysing the photo. Please try again.")
             }
+            // Keep the "scanning" visuals on screen for a moment, even when the phone is fast.
+            val remaining = MIN_ANALYZING_MS - (SystemClock.elapsedRealtime() - started)
+            if (remaining > 0) delay(remaining)
+            _state.value = outcome
+        }
+    }
+
+    private suspend fun compute(uri: Uri, source: String): UiState {
+        val bitmap = withContext(Dispatchers.IO) { SkinImageLoader.load(getApplication<Application>(), uri) }
+            ?: return UiState.Rejected("The photo could not be opened. Please try another photo.")
+        try {
+            return when (val outcome = engine.analyze(bitmap)) {
+                is SkinAnalysisEngine.Outcome.Rejected -> UiState.Rejected(outcome.reason.message)
+                is SkinAnalysisEngine.Outcome.Success -> {
+                    val user = repository.currentUser()
+                    if (user == null) {
+                        UiState.Rejected("No profile was found. Please create your profile first.")
+                    } else {
+                        UiState.Saved(repository.saveScan(user, bitmap, source, outcome.result))
+                    }
+                }
+            }
+        } finally {
+            bitmap.recycle()
         }
     }
 
@@ -76,5 +84,10 @@ class SkinAnalysisViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         engine.close()
         super.onCleared()
+    }
+
+    private companion object {
+        /** The scanning animation is shown at least this long (ms). */
+        const val MIN_ANALYZING_MS = 2800L
     }
 }
