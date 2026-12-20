@@ -7,6 +7,7 @@
     android:scrollbars="none"
     android:fillViewport="true"
     android:background="@drawable/bg_dx_screen">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,6 +22,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
+
             <ImageButton
                 android:id="@+id/btn_back"
                 android:layout_width="40dp"
@@ -28,6 +30,7 @@
                 style="@style/Widget.DermaX.RoundIcon"
                 android:src="@drawable/ic_dx_arrow_back"
                 android:contentDescription="@string/dx_back" />
+
             <TextView
                 android:id="@+id/tv_title"
                 android:layout_width="0dp"
@@ -36,6 +39,7 @@
                 style="@style/Text.DermaX.Title"
                 android:text="@string/dx_scan_product"
                 android:gravity="center" />
+
             <ImageButton
                 android:id="@+id/btn_action"
                 android:layout_width="40dp"
@@ -53,27 +57,32 @@
             android:padding="16dp"
             android:layout_marginTop="12dp"
             android:orientation="vertical">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
+
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical">
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Subtitle"
                         android:text="@string/dx_check_before_you_buy" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Caption"
                         android:text="@string/dx_scan_packaging_or_upload_a_label_f" />
                 </LinearLayout>
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -84,11 +93,13 @@
                     android:paddingVertical="4dp"
                     android:textColor="@color/dx_teal_dark" />
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_scan_camera"
                     android:layout_width="0dp"
@@ -99,6 +110,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_marginTop="12dp"
                     app:icon="@drawable/ic_dx_qr_code_scanner" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_upload"
                     android:layout_width="0dp"
@@ -109,18 +121,21 @@
                     android:layout_marginTop="12dp"
                     app:icon="@drawable/ic_dx_upload_file" />
             </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/Text.DermaX.Caption"
                 android:text="@string/dx_try_sample"
                 android:layout_marginTop="6dp" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
+
                 <TextView
                     android:id="@+id/sample_serum"
                     android:layout_width="wrap_content"
@@ -132,6 +147,7 @@
                     android:background="@drawable/bg_dx_pill_mint"
                     android:paddingHorizontal="10dp"
                     android:textColor="@color/dx_teal_dark" />
+
                 <TextView
                     android:id="@+id/sample_scrub"
                     android:layout_width="wrap_content"
@@ -145,7 +161,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Result -->
+        <!-- Result card -->
         <LinearLayout
             android:id="@+id/card_result"
             android:layout_width="match_parent"
@@ -154,11 +170,13 @@
             android:padding="16dp"
             android:layout_marginTop="12dp"
             android:orientation="vertical">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
+
                 <ImageView
                     android:layout_width="60dp"
                     android:layout_height="60dp"
@@ -166,54 +184,154 @@
                     android:background="@drawable/bg_dx_circle_white"
                     android:padding="6dp"
                     android:importantForAccessibility="no" />
+
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="12dp"
                     android:orientation="vertical">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
+
                         <TextView
                             android:id="@+id/tv_score"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Label"
-                            android:text="@string/dx_92_compatible"
+                            android:text="Not analysed yet"
                             android:background="@drawable/bg_dx_pill_mint"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
                             android:textColor="@color/dx_teal_dark" />
+
                         <Space
                             android:layout_width="0dp"
                             android:layout_height="1dp"
                             android:layout_weight="1" />
+
                         <TextView
                             android:id="@+id/tv_fit"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Value"
-                            android:text="@string/dx_fits_am_routine"
+                            android:text="Scan a label or pick a sample"
                             android:textSize="12sp" />
                     </LinearLayout>
+
                     <TextView
                         android:id="@+id/tv_product_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Subtitle"
-                        android:text="@string/dx_glowboost_niacinamide_5_zinc"
+                        android:text="No product scanned yet"
                         android:layout_marginTop="6dp" />
+
                     <TextView
                         android:id="@+id/tv_product_type"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Caption"
-                        android:text="@string/dx_brightening_pore_balancing_serum" />
+                        android:text="Scan a label to begin" />
+
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- NEW: Edit scanned product button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_edit_product"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DermaX.Button.Mint"
+                android:text="Edit scanned details"
+                android:layout_marginTop="10dp"
+                android:visibility="gone" />
+
+            <!-- NEW: Save the (corrected) scanned product in Room -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save_product"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.DermaX.Button.Coral"
+                android:text="Save product"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+
+            <!-- NEW: Editable product information -->
+            <LinearLayout
+                android:id="@+id/edit_product_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_dx_box_cream"
+                android:padding="12dp"
+                android:layout_marginTop="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="Product name"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/et_edit_product_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter product name"
+                    android:inputType="textCapSentences"
+                    android:singleLine="true"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_dx_card"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Subtitle"
+                    android:text="Ingredients"
+                    android:textSize="13sp"
+                    android:layout_marginTop="14dp" />
+
+                <!-- One editable row per ingredient (each row has a remove button). Rows are added in Kotlin. -->
+                <LinearLayout
+                    android:id="@+id/edit_ingredients_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_ingredient"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.DermaX.Button.White"
+                    android:text="+ Add ingredient"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Text.DermaX.Caption"
+                    android:text="You can correct the detected product name and ingredients before saving."
+                    android:layout_marginTop="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_apply_edits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.DermaX.Button.Mint"
+                    android:text="Apply changes"
+                    android:layout_marginTop="10dp" />
+
+            </LinearLayout>
+
+            <!-- Compatibility summary -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -221,19 +339,23 @@
                 android:padding="12dp"
                 android:layout_marginTop="12dp"
                 android:orientation="vertical">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Subtitle"
                     android:text="@string/dx_compatibility_summary"
                     android:textSize="13sp" />
+
                 <TextView
                     android:id="@+id/tv_summary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Caption"
-                    android:text="@string/dx_well_suited_for_your_combination_s" />
+                    android:text="Scan a product label or try a sample. The ingredients are checked with the app's rules and the result appears here." />
             </LinearLayout>
+
+            <!-- Ingredients heading -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -241,8 +363,11 @@
                 android:text="@string/dx_important_ingredients_benefits"
                 android:textSize="13sp"
                 android:layout_marginTop="14dp" />
+
+            <!-- Original sample ingredients -->
             <TextView
                 android:id="@+id/tv_ingredient_1"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/Text.DermaX.Label"
@@ -252,8 +377,10 @@
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
                 android:textColor="@color/dx_teal_dark" />
+
             <TextView
                 android:id="@+id/tv_ingredient_2"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/Text.DermaX.Label"
@@ -263,8 +390,10 @@
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
                 android:textColor="@color/dx_teal_dark" />
+
             <TextView
                 android:id="@+id/tv_ingredient_3"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/Text.DermaX.Label"
@@ -274,6 +403,17 @@
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
                 android:textColor="@color/dx_coral_dark" />
+
+            <!-- Dynamic OCR ingredients -->
+            <LinearLayout
+                android:id="@+id/ingredient_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="8dp" />
+
+            <!-- Caution section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -281,17 +421,20 @@
                 android:padding="12dp"
                 android:layout_marginTop="14dp"
                 android:orientation="vertical">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical">
+
                     <ImageView
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_dx_verified_user"
                         app:tint="@color/dx_coral"
                         android:importantForAccessibility="no" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -300,14 +443,19 @@
                         android:textSize="13sp"
                         android:layout_marginStart="6dp" />
                 </LinearLayout>
+
                 <TextView
                     android:id="@+id/tv_caution"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/Text.DermaX.Caption"
-                    android:text="@string/dx_no_alcohol_synthetic_fragrance_or"
+                    android:text="Warnings and possible concerns will appear here after a scan."
                     android:layout_marginTop="4dp" />
+
             </LinearLayout>
+
         </LinearLayout>
+
     </LinearLayout>
+
 </ScrollView>
