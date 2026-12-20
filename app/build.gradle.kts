@@ -85,6 +85,7 @@ dependencies {
     implementation("androidx.room:room-ktx:2.8.5")
     // Google ML Kit - Text Recognition (OCR)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:face-detection:16.1.7")
     ksp("androidx.room:room-compiler:2.8.5")
     // Sign in with Google (Credential Manager)
     implementation("androidx.credentials:credentials:1.5.0")
