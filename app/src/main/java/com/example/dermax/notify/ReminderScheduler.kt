@@ -4,6 +4,8 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.util.Log
 import com.example.dermax.ai.RoutineSchedule
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.data.Db
@@ -11,6 +13,7 @@ import com.example.dermax.data.entity.Reminder
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
+import java.util.Date
 
 /**
  * Daily "time for your routine" reminders.
@@ -19,8 +22,8 @@ import java.time.ZoneId
  * them on/off and changes their time. This object keeps Android's alarm clock in step with those rows:
  * each alarm fires once, [ReminderReceiver] shows the notification and schedules the next day.
  *
- * It uses an inexact alarm (setAndAllowWhileIdle) on purpose: it needs no special permission and can
- * be a few minutes late, which is fine for a skincare reminder.
+ * It uses an exact alarm when the phone allows it ("Alarms & reminders" access) and a normal alarm
+ * (can be a few minutes late) when it does not.
  */
 object ReminderScheduler {
 
@@ -104,10 +107,28 @@ object ReminderScheduler {
         }
     }
 
+    /** True if the phone lets the app set exact alarms (always on Android 11 and older). */
+    fun canScheduleExact(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < 31) return true
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        return alarmManager.canScheduleExactAlarms()
+    }
+
     fun schedule(context: Context, reminder: Reminder) {
         val triggerAt = nextTriggerMillis(reminder.time) ?: return
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent(context, reminder))
+        val pending = pendingIntent(context, reminder)
+        Log.d("DermaXReminder", "schedule ${reminder.title} at ${Date(triggerAt)} exactAllowed=${canScheduleExact(context)}")
+        try {
+            if (canScheduleExact(context)) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending)
+            } else {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending)
+            }
+        } catch (e: SecurityException) {
+            // The phone refused exact alarms: a normal alarm can be a few minutes late but never crashes
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending)
+        }
     }
 
     fun cancel(context: Context, reminder: Reminder) {
