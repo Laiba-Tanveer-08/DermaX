@@ -39,7 +39,7 @@ import com.example.dermax.data.entity.ProductIngredient
         Reminder::class,
         ProductIngredient::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -95,7 +95,12 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "dermax.db"
                 )
-                    .addMigrations(MIGRATION_1_2, Migrations.MIGRATION_2_3, Migrations.MIGRATION_3_4)
+                    .addMigrations(
+                        MIGRATION_1_2,
+                        Migrations.MIGRATION_2_3,
+                        Migrations.MIGRATION_3_4,
+                        Migrations.MIGRATION_4_5
+                    )
                     .addCallback(object : Callback() {
 
                         override fun onCreate(db: SupportSQLiteDatabase) {

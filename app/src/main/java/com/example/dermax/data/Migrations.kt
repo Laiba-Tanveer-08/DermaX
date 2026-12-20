@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  *
  *  2 -> 3 : every new column has a DEFAULT, so old rows stay valid.
  *  3 -> 4 : ingredient relationships (see MIGRATION_3_4 below).
+ *  4 -> 5 : real face analysis columns on SkinScans (see MIGRATION_4_5 below).
  */
 object Migrations {
 
@@ -111,6 +112,22 @@ object Migrations {
 
             // 4. Turn the old text lists into links
             IngredientBackfill.linkProductsFromText(db)
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 4 -> 5 : real facial skin analysis
+    //
+    // Only adds columns to SkinScans. Every column has a DEFAULT, so all existing rows (including the
+    // demo rows) stay valid and nothing is deleted. The SQL must match the SkinScan entity exactly.
+    // ------------------------------------------------------------------
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE SkinScans ADD COLUMN createdAt INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE SkinScans ADD COLUMN status TEXT NOT NULL DEFAULT 'LEGACY'")
+            db.execSQL("ALTER TABLE SkinScans ADD COLUMN analysisVersion TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE SkinScans ADD COLUMN imageSource TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE SkinScans ADD COLUMN metricsJson TEXT NOT NULL DEFAULT ''")
         }
     }
 }

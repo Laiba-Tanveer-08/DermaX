@@ -21,6 +21,26 @@ interface SkinScanDao {
     @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC, id DESC")
     suspend fun getForUser(userId: Long): List<SkinScan>
 
+    @Query("SELECT * FROM SkinScans WHERE id = :id")
+    suspend fun getById(id: Long): SkinScan?
+
+    @Query("DELETE FROM SkinScans WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    // ---- Real scans only (isSample = 0). Use these in Routine, Progress and Assistant. ----
+    // Newest first. Scans from the same day are ordered by id, so a second scan never hides the first one.
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId AND isSample = 0 ORDER BY date DESC, id DESC")
+    suspend fun getRealForUser(userId: Long): List<SkinScan>
+
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId AND isSample = 0 ORDER BY date DESC, id DESC LIMIT 1")
+    suspend fun getLatestReal(userId: Long): SkinScan?
+
+    @Query("SELECT * FROM SkinScans WHERE userId = :userId AND isSample = 0 ORDER BY date DESC, id DESC LIMIT 1 OFFSET 1")
+    suspend fun getPreviousReal(userId: Long): SkinScan?
+
+    @Query("SELECT COUNT(*) FROM SkinScans WHERE userId = :userId AND isSample = 0")
+    suspend fun countReal(userId: Long): Int
+
     // Newest scan (Home overview, Scan result, Progress "latest")
     @Query("SELECT * FROM SkinScans WHERE userId = :userId ORDER BY date DESC, id DESC LIMIT 1")
     suspend fun getLatest(userId: Long): SkinScan?
