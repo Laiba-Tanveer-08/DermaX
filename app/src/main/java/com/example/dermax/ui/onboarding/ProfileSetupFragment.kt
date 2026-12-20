@@ -44,11 +44,12 @@ class ProfileSetupFragment : Fragment() {
 
         if (isEditMode) {
             binding.btnNext.text = "Save Changes"
-            binding.btnSkip.visibility = View.GONE
         }
 
-        binding.btnSkip.setOnClickListener {
-            findNavController().navigate(R.id.homeFragment)
+        // During first-time setup there is no screen behind this one, so the back button
+        // would do nothing. Hide it (it stays visible when opened from Settings).
+        if (findNavController().previousBackStackEntry == null) {
+            binding.btnBack.visibility = View.INVISIBLE
         }
 
         loadSavedProfile()

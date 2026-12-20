@@ -8,32 +8,88 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.example.dermax.BuildConfig
 import com.example.dermax.R
+import com.example.dermax.ai.AssistantChat
+import com.example.dermax.ai.LlmService
+import com.example.dermax.data.AppDatabase
 import com.example.dermax.databinding.FragmentAssistantBinding
+import kotlinx.coroutines.launch
 
 class AssistantFragment : Fragment() {
     private var _binding: FragmentAssistantBinding? = null
     private val binding get() = _binding!!
 
-    // Shows the user's message on screen. The AI reply will be added later.
-    private fun addMessage(message: String) {
+    private lateinit var chat: AssistantChat
+    private var waiting = false
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    // Adds one chat bubble. User bubbles are on the right, assistant bubbles on the left.
+    private fun addBubble(message: String, fromUser: Boolean): TextView {
         val bubble = TextView(requireContext()).apply {
             text = message
             setTextAppearance(R.style.Text_DermaX_Body)
-            setBackgroundResource(R.drawable.bg_dx_box_mint)
-            val pad = (12 * resources.displayMetrics.density).toInt()
-            setPadding(pad, pad, pad, pad)
+            setBackgroundResource(if (fromUser) R.drawable.bg_dx_box_mint else R.drawable.bg_dx_row)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-                gravity = Gravity.END
-                topMargin = pad
+                gravity = if (fromUser) Gravity.END else Gravity.START
+                topMargin = dp(12)
+                if (fromUser) marginStart = dp(48) else marginEnd = dp(48)
             }
         }
         binding.chatContainer.addView(bubble)
-        binding.scroll.post { binding.scroll.fullScroll(View.FOCUS_DOWN) }
+        scrollToBottom()
+        return bubble
+    }
+
+    private fun scrollToBottom() {
+        binding.scroll.post { _binding?.scroll?.fullScroll(View.FOCUS_DOWN) }
+    }
+
+    private fun setWaiting(value: Boolean) {
+        waiting = value
+        binding.btnSend.isEnabled = !value
+        binding.btnSend.alpha = if (value) 0.5f else 1f
+    }
+
+    // Shows the question, asks the AI, then shows the answer in the same place.
+    private fun send(message: String) {
+        val question = message.trim()
+        if (question.isEmpty() || waiting) return
+
+        setWaiting(true)
+        addBubble(question, fromUser = true)
+        binding.etMessage.text.clear()
+        val answerBubble = addBubble("Thinking...", fromUser = false)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = chat.ask(question)
+            if (_binding == null) return@launch // screen was closed while waiting
+            answerBubble.text = when (result) {
+                is LlmService.Result.Success -> result.text
+                is LlmService.Result.Failure -> result.message
+            }
+            setWaiting(false)
+            scrollToBottom()
+        }
+    }
+
+    // Shows the earlier conversation when the screen opens.
+    private fun showHistory() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val old = chat.loadHistory()
+            if (_binding == null) return@launch
+            old.forEach {
+                addBubble(it.message, fromUser = true)
+                addBubble(it.response, fromUser = false)
+            }
+        }
     }
 
     override fun onCreateView(
@@ -52,15 +108,17 @@ class AssistantFragment : Fragment() {
         binding.btnRescan.setOnClickListener { findNavController().navigate(R.id.rescanFragment) }
         binding.replySchedule.setOnClickListener { findNavController().navigate(R.id.rescanFragment) }
 
-        binding.replyCalm.setOnClickListener { addMessage(binding.replyCalm.text.toString()) }
-        binding.replyTingling.setOnClickListener { addMessage(binding.replyTingling.text.toString()) }
-        binding.btnSend.setOnClickListener {
-            val message = binding.etMessage.text.toString().trim()
-            if (message.isNotEmpty()) {
-                addMessage(message)
-                binding.etMessage.text.clear()
-            }
-        }
+        waiting = false
+        chat = AssistantChat(
+            AppDatabase.getInstance(requireContext().applicationContext),
+            LlmService(BuildConfig.GROQ_API_KEY, BuildConfig.GROQ_MODEL)
+        )
+
+        binding.replyCalm.setOnClickListener { send(binding.replyCalm.text.toString()) }
+        binding.replyTingling.setOnClickListener { send(binding.replyTingling.text.toString()) }
+        binding.btnSend.setOnClickListener { send(binding.etMessage.text.toString()) }
+
+        showHistory()
     }
 
     override fun onDestroyView() {
