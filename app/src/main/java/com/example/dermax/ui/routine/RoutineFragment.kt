@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -11,6 +12,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.dermax.R
+import com.example.dermax.ai.ProductRecommender
+import com.example.dermax.ai.Recommendation
 import com.example.dermax.ai.RoutineGenerator
 import com.example.dermax.data.AppDatabase
 import com.example.dermax.data.Db
@@ -26,6 +29,7 @@ class RoutineFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val generator = RoutineGenerator()
+    private val recommender = ProductRecommender()
 
     private fun showMorning(morning: Boolean) {
         binding.tabMorning.isSelected = morning
@@ -79,6 +83,65 @@ class RoutineFragment : Fragment() {
                 Toast.makeText(appContext, "Routine regenerated", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    /**
+     * Fills the two "Recommended Additions" cards from the user's profile, latest scan
+     * and owned products. Cards without a suggestion are hidden.
+     */
+    private fun loadRecommendations() {
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val recs = withContext(Dispatchers.IO) {
+                val db = AppDatabase.getInstance(appContext)
+                val user = db.userDao().getCurrent() ?: return@withContext emptyList()
+                recommender.recommend(
+                    user = user,
+                    latestScan = db.skinScanDao().getLatest(user.id),
+                    owned = db.productDao().getForUser(user.id),
+                    max = 2
+                )
+            }
+            val b = _binding ?: return@launch
+            b.tvRecHeading.visibility = if (recs.isEmpty()) View.GONE else View.VISIBLE
+            showRecommendation(recs.getOrNull(0), b.btnWhy1, b.tvRec1Tag, b.tvRec1Price, b.tvRec1Title, b.tvRec1Lookfor, b.tvWhy1)
+            showRecommendation(recs.getOrNull(1), b.btnWhy2, b.tvRec2Tag, b.tvRec2Price, b.tvRec2Title, b.tvRec2Lookfor, b.tvWhy2)
+        }
+    }
+
+    private fun showRecommendation(
+        rec: Recommendation?,
+        whyButton: View,
+        tag: TextView,
+        price: TextView,
+        title: TextView,
+        lookFor: TextView,
+        why: TextView
+    ) {
+        // The "why" button sits directly inside the card, so its parent is the whole card.
+        val card = whyButton.parent as ViewGroup
+        if (rec == null) {
+            card.visibility = View.GONE
+            return
+        }
+        card.visibility = View.VISIBLE
+        tag.text = rec.category
+        price.visibility = View.GONE   // we suggest a category, not a priced product
+        title.text = rec.title
+        lookFor.text = "Look for: ${rec.lookFor}"
+        why.text = rec.reason + "\n\nSuggested from your profile and latest scan. " +
+                "This is skincare guidance, not medical advice."
+        why.visibility = View.GONE
+
+        // First child of the card = top row, its first child = the picture.
+        val picture = (card.getChildAt(0) as ViewGroup).getChildAt(0) as ImageView
+        picture.setImageResource(
+            when (rec.category) {
+                "Cleanser" -> R.drawable.ill_product_cleanser
+                "Moisturizer", "Sunscreen" -> R.drawable.ill_product_cream
+                else -> R.drawable.ill_product_serum
+            }
+        )
     }
 
     // Replaces the hard-coded rows of one list with rows built from the database.
@@ -151,9 +214,10 @@ class RoutineFragment : Fragment() {
         binding.tabNight.setOnClickListener { showMorning(false) }
         showMorning(true)
 
-        // Recommended additions (Part 5 will fill these in from the database)
+        // Recommended additions (filled from the profile, latest scan and owned products)
         expandOnClick(binding.btnWhy1, binding.tvWhy1)
         expandOnClick(binding.btnWhy2, binding.tvWhy2)
+        loadRecommendations()
 
         // TEMPORARY testing shortcut: long-press the title to rebuild the routine.
         // Warning: this also clears the ticked-off history of the old routine steps.

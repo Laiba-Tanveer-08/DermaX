@@ -61,6 +61,7 @@
     <string name="dx_both_local_international">Both Local &amp; International</string>
     <string name="dx_best_value_mix_tailored_to_your_go">Best value mix tailored to your goals</string>
     <string name="dx_start_ai_face_analysis">Start AI Face Analysis</string>
+    <string name="dx_finish_setup">Finish Setup</string>
     <string name="dx_scheduled_rescan_2">Scheduled Rescan</string>
     <string name="dx_home">Home</string>
     <string name="dx_14_day_check_in_rescan_due">14-day check-in: Rescan due</string>

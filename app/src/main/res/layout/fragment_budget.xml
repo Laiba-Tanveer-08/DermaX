@@ -41,16 +41,10 @@
                     android:text="@string/dx_step_2_of_2"
                     android:gravity="center"
                     android:textSize="13sp" />
-                <TextView
-                    android:id="@+id/btn_skip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Text.DermaX.Label"
-                    android:text="@string/dx_skip"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="9dp"
-                    android:background="@drawable/bg_dx_pill_white"
-                    android:textColor="@color/dx_teal_dark" />
+                <!-- Same size as the back button, so the step text stays centered -->
+                <Space
+                    android:layout_width="40dp"
+                    android:layout_height="40dp" />
             </LinearLayout>
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:layout_width="match_parent"
@@ -369,7 +363,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/Widget.DermaX.Button.Coral"
-            android:text="@string/dx_start_ai_face_analysis"
+            android:text="@string/dx_finish_setup"
             android:layout_marginTop="12dp"
             app:icon="@drawable/ic_dx_auto_awesome" />
     </LinearLayout>

@@ -716,6 +716,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             style="@style/Text.DermaX.Subtitle"
+            android:id="@+id/tv_rec_heading"
             android:text="@string/dx_recommended_additions"
             android:layout_marginTop="18dp" />
         <LinearLayout
@@ -752,6 +753,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Label"
+                            android:id="@+id/tv_rec_1_tag"
                             android:text="@string/dx_local_pick"
                             android:background="@drawable/bg_dx_pill_peach"
                             android:paddingHorizontal="10dp"
@@ -765,18 +767,21 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Value"
+                            android:id="@+id/tv_rec_1_price"
                             android:text="@string/dx_14" />
                     </LinearLayout>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Subtitle"
+                        android:id="@+id/tv_rec_1_title"
                         android:text="@string/dx_glowboost_vitamin_c_niacinamide"
                         android:layout_marginTop="4dp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Caption"
+                        android:id="@+id/tv_rec_1_lookfor"
                         android:text="@string/dx_fades_post_blemish_dark_spots" />
                 </LinearLayout>
             </LinearLayout>
@@ -846,6 +851,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Label"
+                            android:id="@+id/tv_rec_2_tag"
                             android:text="@string/dx_international"
                             android:background="@drawable/bg_dx_pill_mint"
                             android:paddingHorizontal="10dp"
@@ -859,18 +865,21 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             style="@style/Text.DermaX.Value"
+                            android:id="@+id/tv_rec_2_price"
                             android:text="@string/dx_18" />
                     </LinearLayout>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Subtitle"
+                        android:id="@+id/tv_rec_2_title"
                         android:text="@string/dx_calmbarrier_ceramide_gel_cream"
                         android:layout_marginTop="4dp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         style="@style/Text.DermaX.Caption"
+                        android:id="@+id/tv_rec_2_lookfor"
                         android:text="@string/dx_oil_free_hydration_barrier_care" />
                 </LinearLayout>
             </LinearLayout>

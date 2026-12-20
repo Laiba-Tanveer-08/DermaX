@@ -83,22 +83,6 @@
                 android:text="@string/dx_continue_with_google"
                 android:layout_marginTop="12dp"
                 app:icon="@drawable/ic_dx_account_circle" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_start"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/Widget.DermaX.Button.Coral"
-                android:text="@string/dx_start_skin_journey"
-                android:layout_marginTop="6dp"
-                app:icon="@drawable/ic_dx_auto_awesome" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_skip_home"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/Widget.DermaX.Button.Text"
-            android:text="@string/dx_go_to_home_dashboard"
-            android:layout_marginTop="12dp"
-            app:icon="@drawable/ic_dx_arrow_forward" />
     </LinearLayout>
 </ScrollView>
