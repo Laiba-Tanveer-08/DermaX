@@ -36,4 +36,12 @@ interface ProductDao {
     // Delete button on a My Products card
     @Query("DELETE FROM Products WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    // Duplicate check used by the Product Scan screen (same name, ignoring upper/lower case).
+    // RECOMMENDED rows are ignored because they are suggestions, not products the user saved.
+    @Query(
+        "SELECT * FROM Products WHERE userId = :userId AND status != 'RECOMMENDED' " +
+                "AND LOWER(name) = LOWER(:name) LIMIT 1"
+    )
+    suspend fun findByName(userId: Long, name: String): Product?
 }
