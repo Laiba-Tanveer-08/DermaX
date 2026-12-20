@@ -1,7 +1,9 @@
 package com.example.dermax.ui.routine
 
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.provider.Settings
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,6 +13,8 @@ import android.widget.CompoundButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -22,6 +26,7 @@ import com.example.dermax.data.entity.Reminder
 import com.example.dermax.data.repository.RoutineTracker
 import com.example.dermax.databinding.FragmentWeeklyPlanBinding
 import com.example.dermax.databinding.ItemScheduleDayBinding
+import com.example.dermax.notify.ReminderReceiver
 import com.example.dermax.notify.ReminderScheduler
 import com.example.dermax.ui.common.tip
 import kotlinx.coroutines.Dispatchers
@@ -61,14 +66,24 @@ class WeeklyPlanFragment : Fragment() {
                 saveReminder(type) { it.copy(enabled = true) }
             } else {
                 showReminders()   // puts the switch back to off
-                context?.let {
-                    Toast.makeText(
-                        it, "Allow notifications for DermaX in your phone settings to get reminders.",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+                showNotificationsOffDialog()
             }
         }
+
+    // Android stops showing the permission pop-up after it was denied, so send the user to the settings page.
+    private fun showNotificationsOffDialog() {
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx)
+            .setTitle("Notifications are off")
+            .setMessage("Allow notifications for DermaX in your phone settings to get routine reminders.")
+            .setPositiveButton("Open settings") { _, _ ->
+                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                runCatching { startActivity(intent) }
+            }
+            .setNegativeButton("Not now", null)
+            .show()
+    }
 
     private fun changeWeek(weeks: Long) {
         selectedDate = selectedDate.plusWeeks(weeks)
@@ -181,15 +196,46 @@ class WeeklyPlanFragment : Fragment() {
 
     private fun onSwitch(type: String, on: Boolean) {
         if (settingSwitches) return
-        val needsPermission = on && Build.VERSION.SDK_INT >= 33 &&
+        if (!on) {
+            saveReminder(type) { it.copy(enabled = false) }
+            return
+        }
+        val permissionMissing = Build.VERSION.SDK_INT >= 33 &&
                 ContextCompat.checkSelfPermission(requireContext(), ReminderScheduler.NOTIFICATION_PERMISSION) !=
                 PackageManager.PERMISSION_GRANTED
-        if (needsPermission) {
-            pendingType = type
-            askNotificationPermission.launch(ReminderScheduler.NOTIFICATION_PERMISSION)
-        } else {
-            saveReminder(type) { it.copy(enabled = on) }
+        when {
+            permissionMissing -> {
+                pendingType = type
+                askNotificationPermission.launch(ReminderScheduler.NOTIFICATION_PERMISSION)
+            }
+            // permission was given, but notifications are switched off for the app (or its channel) in phone settings
+            !NotificationManagerCompat.from(requireContext()).areNotificationsEnabled() -> {
+                showReminders()
+                showNotificationsOffDialog()
+            }
+            else -> {
+                saveReminder(type) { it.copy(enabled = true) }
+                askExactAlarmAccess()
+            }
         }
+    }
+
+    // Some phones keep "Alarms & reminders" off by default; without it reminders can arrive late.
+    private fun askExactAlarmAccess() {
+        val ctx = context ?: return
+        if (ReminderScheduler.canScheduleExact(ctx)) return
+        AlertDialog.Builder(ctx)
+            .setTitle("Allow alarms & reminders")
+            .setMessage("To get your routine reminder on time, allow \"Alarms & reminders\" for DermaX on the next screen.")
+            .setPositiveButton("Open settings") { _, _ ->
+                if (Build.VERSION.SDK_INT >= 31) {
+                    val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                        .setData(android.net.Uri.parse("package:" + ctx.packageName))
+                    runCatching { startActivity(intent) }
+                }
+            }
+            .setNegativeButton("Not now", null)
+            .show()
     }
 
     private fun pickTime(type: String, startMinutes: Int? = null) {
@@ -218,7 +264,16 @@ class WeeklyPlanFragment : Fragment() {
 
         val appContext = requireContext().applicationContext
         viewLifecycleOwner.lifecycleScope.launch {
-            withContext(NonCancellable + Dispatchers.IO) { ReminderScheduler.save(appContext, updated) }
+            val saved = runCatching {
+                withContext(NonCancellable + Dispatchers.IO) { ReminderScheduler.save(appContext, updated) }
+            }
+            if (saved.isFailure) {
+                // never crash the screen because an alarm could not be set
+                reminders[type] = old
+                context?.let { Toast.makeText(it, "Could not set the reminder. Please try again.", Toast.LENGTH_LONG).show() }
+                showReminders()
+                return@launch
+            }
             if (updated.enabled != old.enabled && updated.enabled) {
                 context?.let {
                     Toast.makeText(it, "Reminder set for ${RoutineSchedule.clock12(updated.time)}", Toast.LENGTH_SHORT).show()
@@ -264,6 +319,12 @@ class WeeklyPlanFragment : Fragment() {
         binding.progressDaily.tip("Share of today's steps you have completed")
         binding.tvReminderMorningTime.tip("Tap to change. " + ReminderScheduler.windowText(Db.MORNING))
         binding.tvReminderNightTime.tip("Tap to change. " + ReminderScheduler.windowText(Db.NIGHT))
+        // TEMPORARY test: long-press the night time to show a notification right now
+        binding.tvReminderNightTime.setOnLongClickListener {
+            ReminderReceiver.sendTest(requireContext())
+            Toast.makeText(requireContext(), "Test notification sent", Toast.LENGTH_SHORT).show()
+            true
+        }
         binding.switchReminderMorning.tip("Turn the morning routine notification on or off")
         binding.switchReminderNight.tip("Turn the night routine notification on or off")
         loadReminders()
