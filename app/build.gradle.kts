@@ -66,5 +66,7 @@ dependencies {
     // Room database
     implementation("androidx.room:room-runtime:2.8.5")
     implementation("androidx.room:room-ktx:2.8.5")
+    // Google ML Kit - Text Recognition (OCR)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     ksp("androidx.room:room-compiler:2.8.5")
 }

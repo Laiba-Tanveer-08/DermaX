@@ -15,6 +15,7 @@ import com.example.dermax.data.dao.RoutineDao
 import com.example.dermax.data.dao.ChatHistoryDao
 import com.example.dermax.data.dao.RoutineLogDao
 import com.example.dermax.data.dao.ReminderDao
+import com.example.dermax.data.dao.ProductIngredientDao
 
 import com.example.dermax.data.entity.User
 import com.example.dermax.data.entity.SkinScan
@@ -24,6 +25,7 @@ import com.example.dermax.data.entity.Routine
 import com.example.dermax.data.entity.ChatHistory
 import com.example.dermax.data.entity.RoutineLog
 import com.example.dermax.data.entity.Reminder
+import com.example.dermax.data.entity.ProductIngredient
 
 @Database(
     entities = [
@@ -34,9 +36,10 @@ import com.example.dermax.data.entity.Reminder
         Routine::class,
         ChatHistory::class,
         RoutineLog::class,
-        Reminder::class
+        Reminder::class,
+        ProductIngredient::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -49,6 +52,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun chatHistoryDao(): ChatHistoryDao
     abstract fun routineLogDao(): RoutineLogDao
     abstract fun reminderDao(): ReminderDao
+    abstract fun productIngredientDao(): ProductIngredientDao
 
     companion object {
 
@@ -91,13 +95,15 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "dermax.db"
                 )
-                    .addMigrations(MIGRATION_1_2, Migrations.MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, Migrations.MIGRATION_2_3, Migrations.MIGRATION_3_4)
                     .addCallback(object : Callback() {
 
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             SampleData.statements.forEach {
                                 db.execSQL(it)
                             }
+                            // Connect the demo products to their ingredients
+                            IngredientBackfill.linkProductsFromText(db)
                         }
 
                     })

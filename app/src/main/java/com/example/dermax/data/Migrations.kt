@@ -4,8 +4,10 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
- * Upgrade from database version 2 to version 3.
- * Every column has a DEFAULT, so old rows stay valid and no user data is lost.
+ * Database upgrades. None of them deletes user data.
+ *
+ *  2 -> 3 : every new column has a DEFAULT, so old rows stay valid.
+ *  3 -> 4 : ingredient relationships (see MIGRATION_3_4 below).
  */
 object Migrations {
 
@@ -69,6 +71,46 @@ object Migrations {
             V2_TO_V3_SQL.forEach { db.execSQL(it) }
             // Fill the new columns of the demo rows
             SampleData.upgradeStatements.forEach { db.execSQL(it) }
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 3 -> 4 : Products <-> Ingredients become a real many-to-many relationship
+    //
+    //  * Ingredients gets a "normalizedName" key with a UNIQUE index (no more duplicates)
+    //  * New table ProductIngredients (the junction table)
+    //  * Existing products: their old comma separated text is turned into links
+    //
+    // Products.ingredients (the text) is NOT removed: the My Products list and old code still
+    // read it, and ProductRepository keeps it in sync with the links.
+    // ------------------------------------------------------------------
+
+    val MIGRATION_3_4 = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+
+            // 1. New column, filled with '' for the moment
+            db.execSQL("ALTER TABLE Ingredients ADD COLUMN normalizedName TEXT NOT NULL DEFAULT ''")
+
+            // 2. Fill the key for the old rows and merge duplicates (must happen before the UNIQUE index)
+            IngredientBackfill.fillKeysAndMergeDuplicates(db)
+
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_Ingredients_normalizedName` ON `Ingredients` (`normalizedName`)")
+
+            // 3. Junction table (the SQL must match the ProductIngredient entity exactly)
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `ProductIngredients` (" +
+                        "`productId` INTEGER NOT NULL, " +
+                        "`ingredientId` INTEGER NOT NULL, " +
+                        "`position` INTEGER NOT NULL DEFAULT 0, " +
+                        "`labelName` TEXT NOT NULL DEFAULT '', " +
+                        "PRIMARY KEY(`productId`, `ingredientId`), " +
+                        "FOREIGN KEY(`productId`) REFERENCES `Products`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , " +
+                        "FOREIGN KEY(`ingredientId`) REFERENCES `Ingredients`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )"
+            )
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_ProductIngredients_ingredientId` ON `ProductIngredients` (`ingredientId`)")
+
+            // 4. Turn the old text lists into links
+            IngredientBackfill.linkProductsFromText(db)
         }
     }
 }
